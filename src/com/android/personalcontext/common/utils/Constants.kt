@@ -47,6 +47,12 @@ object Constants {
     const val CONTACTS_DB_NAME = "contacts"
     const val CONTACTS_SCHEMA = "builtin:Person"
 
+    // DeviceConfig
+    const val DEVICE_CONFIG_NAMESPACE = "personal_context"
+    const val DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED = "autofill_prototype_enabled"
+    const val DEVICE_CONFIG_AUTOFILL_ENABLE_UNDERSTANDER_SERVICE =
+        "autofill_enable_understander_service"
+
     // Constants of AppSearch Legacy Icing data.
     // Shim Legacy Icing data now share the same namespace, but different schema names.
     const val LEGACY_ICING_NAMESPACE = "legacy_icing"

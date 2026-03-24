@@ -25,6 +25,7 @@ import com.android.personalcontext.memorygeneration.annotators.AnnotatorAgent
 import com.android.personalcontext.model.service.ModelDownloadWorkerFactory
 import com.android.personalcontext.model.service.OsiModelService
 import com.android.personalcontext.shared.PreloadModelsRequestsProvider
+import com.android.personalcontext.understander.AutofillUnderstanderService
 import com.android.personalcontext.understander.AutofillUnderstanderServicePrototype
 import com.android.personalcontext.understander.ChatUnderstanderService
 import com.android.personalcontext.understander.ContextMenuUnderstanderService
@@ -42,6 +43,8 @@ interface ApplicationComponent {
     fun inject(service: NotificationUnderstanderService)
 
     fun inject(service: ContextMenuUnderstanderService)
+
+    fun inject(service: AutofillUnderstanderService)
 
     fun inject(receiver: InitializationReceiver)
 

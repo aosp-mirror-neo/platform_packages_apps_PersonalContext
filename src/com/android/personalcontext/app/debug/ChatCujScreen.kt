@@ -38,12 +38,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED
+import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_NAMESPACE
 
 @Composable
 fun ChatCujScreen(viewModel: ChatCujViewModel = viewModel()) {
 
-    val DEVICE_CONFIG_NAMESPACE = "personal_context"
-    val DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED = "autofill_prototype_enabled"
     var inputText by remember { mutableStateOf("") }
     val chatMRResult by viewModel.chatMRResult.collectAsState()
     val chatMAResult by viewModel.chatMAResult.collectAsState()

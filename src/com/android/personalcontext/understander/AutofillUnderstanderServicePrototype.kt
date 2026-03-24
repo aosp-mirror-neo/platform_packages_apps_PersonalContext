@@ -34,6 +34,8 @@ import android.util.Log
 import com.android.personalcontext.PersonalContextApplication
 import com.android.personalcontext.autofill.proto.AutofillCandidateRequest
 import com.android.personalcontext.autofill.proto.ContentSelector
+import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED
+import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_NAMESPACE
 import com.android.personalcontext.dagger.ApplicationContext
 import com.android.personalcontext.dagger.BackgroundExecutor
 import com.android.personalcontext.requesthandler.AutofillRequestHandler
@@ -220,9 +222,6 @@ class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
 
     private companion object {
         const val TAG = "AutofillUnderstanderServicePrototype"
-
-        const val DEVICE_CONFIG_NAMESPACE = "personal_context"
-        const val DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED = "autofill_prototype_enabled"
 
         var latestConversationSnapshotInfo: ConversationInfo = ConversationInfo.newBuilder().build()
     }

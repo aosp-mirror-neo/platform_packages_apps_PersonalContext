@@ -96,6 +96,17 @@
             </intent-filter>
         </service>
 
+        <service
+            android:name=".understander.AutofillUnderstanderService"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.BIND_CONTEXT_COMPONENT_SERVICE"
+            android:privateComputeCore="@bool/enable_personal_context_pcc">
+            <intent-filter>
+                <action android:name="android.service.personalcontext.UnderstanderService" />
+            </intent-filter>
+        </service>
+
         <!-- Don't initialise WorkManager by default at startup -->
         <provider
             android:name="androidx.startup.InitializationProvider"
