@@ -32,5 +32,30 @@
               <category android:name="android.intent.category.LAUNCHER" />
           </intent-filter>
       </activity>
+
+      <service
+          android:name="com.android.personalcontext.app.debug.EmbeddedUnderstanderService"
+          android:enabled="true"
+          android:exported="true"
+          android:permission="android.permission.BIND_CONTEXT_COMPONENT_SERVICE"
+          android:privateComputeCore="@bool/enable_personal_context_pcc">
+        <intent-filter>
+          <action android:name="android.service.personalcontext.UnderstanderService" />
+        </intent-filter>
+      </service>
+
+      <service android:name="com.android.personalcontext.app.debug.DemoVisualizerService"
+          android:enabled="true"
+          android:exported="true"
+          android:singleUser="true"
+          android:permission="android.permission.BIND_INSIGHT_SURFACE_VISUALIZER_SERVICE"
+          android:privateComputeCore="@bool/enable_personal_context_pcc">
+        <intent-filter>
+          <action
+              android:name="android.service.personalcontext.embedded.InsightSurfaceVisualizerService"
+              />
+        </intent-filter>
+      </service>
+
     </application>
 </manifest>

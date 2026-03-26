@@ -200,6 +200,8 @@ android_app {
         "src/com/android/personalcontext/app/debug/**/*.kt",
     ],
 
+    resource_dirs: ["src/com/android/personalcontext/app/debug/res"],
+
     asset_dirs: ["src/main/assets"],
 
     static_libs: [
@@ -234,7 +236,10 @@ android_app {
         "src/com/android/personalcontext/app/debug/**/*.kt",
     ],
     asset_dirs: ["src/main/assets"],
-    resource_dirs: ["overlay/res"],
+    resource_dirs: [
+        "overlay/res",
+        "src/com/android/personalcontext/app/debug/res",
+    ],
     static_libs: [
         "PersonalContextLib",
         "androidx.appcompat_appcompat",
