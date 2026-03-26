@@ -19,6 +19,7 @@ package com.android.personalcontext.app.debug
 import android.app.Application
 import com.android.personalcontext.ApplicationComponent
 import com.android.personalcontext.aicore.AiCoreModule
+import com.android.personalcontext.autofill.candidates.chatreply.ChatReplyCandidateProviderModule
 import com.android.personalcontext.common.document.DocumentManagerModule
 import com.android.personalcontext.common.producer.ProducerCacheManagerModule
 import com.android.personalcontext.common.rag.agent.DocumentRetrieverModule
@@ -73,6 +74,7 @@ import javax.inject.Singleton
             AppsearchStorageAdapterModule::class,
             BuildTypeDevModule::class,
             CacheConverterProviderModule::class,
+            ChatReplyCandidateProviderModule::class,
             CommonAppSearchModule::class,
             CommonUtilsModule::class,
             DataSyncerModule::class,
@@ -87,6 +89,7 @@ import javax.inject.Singleton
             MagicActionRetrievalAgentModule::class,
             MagicActionsProducerModule::class,
             MagicRecallRetrievalFlowModule::class,
+            MemoryGenerationProducerModule::class,
             MessageGrouperModule::class,
             ModelProducerModule::class,
             OsiConfigModule::class,
@@ -96,7 +99,6 @@ import javax.inject.Singleton
             ProdProcessorFactoryModule::class,
             ProducerCacheManagerModule::class,
             ProducerCacheModule::class,
-            MemoryGenerationProducerModule::class,
             RagProducerModule::class,
             RetrievalProducerModule::class,
             SearchAgentModule::class,

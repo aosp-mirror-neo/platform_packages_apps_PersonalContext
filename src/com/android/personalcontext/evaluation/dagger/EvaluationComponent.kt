@@ -19,6 +19,7 @@ package com.android.personalcontext.evaluation.dagger
 import android.app.Application
 import com.android.personalcontext.ApplicationComponent
 import com.android.personalcontext.aicore.AiCoreModule
+import com.android.personalcontext.autofill.candidates.chatreply.ChatReplyCandidateProviderModule
 import com.android.personalcontext.common.document.DocumentManagerModule
 import com.android.personalcontext.common.producer.ProducerCacheManagerModule
 import com.android.personalcontext.common.rag.agent.DocumentRetrieverModule
@@ -77,6 +78,7 @@ import javax.inject.Singleton
             AppsearchStorageAdapterModule::class,
             BuildTypeDevModule::class,
             CacheConverterProviderModule::class,
+            ChatReplyCandidateProviderModule::class,
             CommonAppSearchModule::class,
             CommonUtilsModule::class,
             DataSyncerModule::class,
@@ -84,10 +86,10 @@ import javax.inject.Singleton
             DocumentRegistrationModule::class,
             DocumentRetrieverModule::class,
             EligibilityModule::class,
-            EventProcessorModule::class,
             EvaluationAgentModule::class,
             EvaluationDatabaseModule::class,
             EvaluationLoggerModule::class,
+            EventProcessorModule::class,
             GenericDatetimeHelperModule::class,
             L0DataConfigModule::class,
             LifecycleObserverModule::class,

@@ -18,6 +18,7 @@ package com.android.personalcontext
 
 import android.app.Application
 import com.android.personalcontext.aicore.AiCoreModule
+import com.android.personalcontext.autofill.candidates.chatreply.ChatReplyCandidateProviderModule
 import com.android.personalcontext.common.document.DocumentManagerModule
 import com.android.personalcontext.common.producer.ProducerCacheManagerModule
 import com.android.personalcontext.common.rag.agent.DocumentRetrieverModule
@@ -72,6 +73,7 @@ import javax.inject.Singleton
             AppsearchStorageAdapterModule::class,
             BuildTypeDevModule::class,
             CacheConverterProviderModule::class,
+            ChatReplyCandidateProviderModule::class,
             CommonAppSearchModule::class,
             CommonUtilsModule::class,
             DataSyncerModule::class,
