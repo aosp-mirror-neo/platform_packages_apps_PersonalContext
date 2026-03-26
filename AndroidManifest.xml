@@ -85,6 +85,17 @@
             android:exported="false"> <!-- android:theme="@style/transparentTheme" -->
         </activity>
 
+        <service
+            android:name=".understander.AutofillUnderstanderServicePrototype"
+            android:enabled="true"
+            android:exported="true"
+            android:featureFlag="com.android.personalcontext.enable_autofill_prototype"
+            android:permission="android.permission.BIND_CONTEXT_COMPONENT_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.personalcontext.UnderstanderService" />
+            </intent-filter>
+        </service>
+
         <!-- Don't initialise WorkManager by default at startup -->
         <provider
             android:name="androidx.startup.InitializationProvider"

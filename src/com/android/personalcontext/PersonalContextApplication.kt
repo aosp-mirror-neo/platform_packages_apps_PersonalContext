@@ -24,6 +24,7 @@ import com.android.personalcontext.dagger.BackgroundExecutor
 import com.android.personalcontext.model.service.ModelDownloadWorkerFactory
 import com.android.personalcontext.model.service.OsiModelService
 import com.android.personalcontext.shared.PreloadModelsRequestsProvider
+import com.android.personalcontext.understander.AutofillUnderstanderServicePrototype
 import com.android.personalcontext.understander.ChatUnderstanderService
 import com.android.personalcontext.understander.ContextMenuUnderstanderService
 import com.android.personalcontext.understander.NotificationUnderstanderService
@@ -42,6 +43,8 @@ interface ApplicationComponent {
     fun inject(service: ContextMenuUnderstanderService)
 
     fun inject(receiver: InitializationReceiver)
+
+    fun inject(service: AutofillUnderstanderServicePrototype)
 
     fun getWorkerFactory(): ModelDownloadWorkerFactory
 }

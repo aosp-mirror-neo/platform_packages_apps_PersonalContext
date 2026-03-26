@@ -1,0 +1,106 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto3";
+
+package com.android.personalcontext.autofill.proto;
+
+import "shared/proto/conversation.proto";
+
+option java_package = "com.android.personalcontext.autofill.proto";
+option java_multiple_files = true;
+
+/** Request & Response for autofill relevant rpc. */
+message AutofillCandidateRequest {
+  string autofill_id = 1;
+
+  string request_id = 2;
+
+  int64 autofill_request_timestamp_ms = 3;
+
+  ContentSelector current_target_slot = 4;
+
+  com.android.personalcontext.shared.proto.ConversationInfo conversation_info = 5;
+
+  // If true, skip PendingIntent generation for the autofill candidates. If not
+  // set or set to false, pending intents will be generated.
+  optional bool skip_pending_intent_generation = 6;
+}
+
+message AutofillCandidateResponse {
+  repeated AutofillCandidate candidates = 1;
+
+  // The result of the intent classifier.
+  IntentClassifierResult intent_classifier_result = 2;
+
+  // Whether the request hits the cache.
+  bool hit_cache = 3;
+}
+
+enum IntentClassifierResult {
+  RESULT_UNSPECIFIED = 0;
+  RESULT_REQUEST_NOT_SAFE = 1;
+  RESULT_NO_QUERY_INTENT = 2;
+  RESULT_HAS_QUERY_INTENT = 3;
+}
+
+message AutofillCandidate {
+  string id = 1;
+
+  AutofillCandidateEntity entity = 2;
+
+  int32 template_id = 3;
+
+  int32 count = 4;
+
+  int64 latest_timestamp_ms = 5;
+
+  ContentSelector current_source = 6;
+
+  // Content description for the autofill chip, used by talkback
+  string content_description = 7;
+}
+
+message AutofillCandidateEntity {
+  string name = 1;
+
+  string type = 2;
+
+  string content_uri = 3;
+
+  string locus_id = 4;
+
+  string mime_type = 5;
+
+  string where_from_id = 6;
+
+  string attribution = 7;
+
+  bool contains_pii = 8;
+}
+
+message ContentSelector {
+  // Package where the content was observed.
+  string package_name = 1;
+
+  // Activity where the content was observed. Only valid if package_name is
+  // provided.
+  optional string activity_name = 2;
+
+  // Unique identifier of the view in which the content was observed. Only valid
+  // if package_name is provided.
+  optional string resource_id = 3;
+}
