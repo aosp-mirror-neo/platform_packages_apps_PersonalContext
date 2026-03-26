@@ -37,7 +37,7 @@ option java_outer_classname = "TextClassifierProto";
  message DetectLanguageResponse {
    message ScoredLanguageResult {
      string language = 1;
-     float score = 2;
+     optional float score = 2;
    }
 
    repeated ScoredLanguageResult scored_language_results = 1;

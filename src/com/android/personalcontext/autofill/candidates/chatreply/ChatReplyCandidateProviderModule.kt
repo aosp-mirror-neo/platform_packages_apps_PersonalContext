@@ -24,6 +24,7 @@ import dagger.multibindings.IntoSet
 /** Provides the [ChatReplyCandidateProvider] implementation. */
 @Module
 interface ChatReplyCandidateProviderModule {
+
     @Binds
     @IntoSet
     fun bindCandidateProvider(

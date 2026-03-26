@@ -203,7 +203,6 @@ class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
     private companion object {
         const val TAG = "AutofillUnderstanderServicePrototype"
 
-        var latestConversationSnapshotInfo: ConversationInfo =
-            ConversationInfo.newBuilder().build()
+        var latestConversationSnapshotInfo: ConversationInfo = ConversationInfo.newBuilder().build()
     }
 }

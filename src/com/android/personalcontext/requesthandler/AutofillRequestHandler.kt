@@ -83,7 +83,7 @@ internal constructor(
         Log.i(
             TAG,
             """
-                |AutofillRequestHandler Done [${osiHandlingEndTime - osiHandlingStartTime} ms] under early return is ${request.earlyReturnWithIntentClassifierResult}. Picked candidate provider
+                |AutofillRequestHandler Done [${osiHandlingEndTime - osiHandlingStartTime} ms]. Picked candidate provider
                 | for ${firstEligibleProvider.handledConfigType}, which recommends ${result.size} candidates with intent classification result: $intentResult"""
                 .trimMargin(),
         )

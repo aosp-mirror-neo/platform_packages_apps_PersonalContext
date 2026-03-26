@@ -21,7 +21,7 @@ data class MagicRecallConfig(
     val autofillChatRequestTimeoutMs: Long = 1500,
     val recallSuggestionTimeoutThresholdInMinutes: Int = 30,
     val recallRequestCooldownThresholdInMinutes: Int = 1,
-    val recallSupportedLanguagesThreshold: List<String> = emptyList(),
+    val recallSupportedLanguagesThreshold: List<String> = listOf("en"),
     val enablePiiDetection: Boolean = false,
     val maxChatMessagesCount: Int = 5,
     val enableMagicRecallChatFa: Boolean = false,

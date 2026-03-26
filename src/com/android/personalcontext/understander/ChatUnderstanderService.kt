@@ -16,7 +16,6 @@
 
 package com.android.personalcontext.understander
 
-import android.service.personalcontext.hint.ChatMessageData
 import android.service.personalcontext.hint.ContentCaptureConversationEvent
 import android.service.personalcontext.hint.ContentCaptureConversationHint
 import android.service.personalcontext.hint.HintFilter
@@ -31,6 +30,7 @@ import com.android.personalcontext.dagger.BackgroundExecutor
 import com.android.personalcontext.requesthandler.ChatMagicActionsRequestHandler
 import com.android.personalcontext.requesthandler.ChatMagicRecallRequestHandler
 import com.android.personalcontext.shared.proto.ChatDataProto.ChatMessage
+import com.android.personalcontext.understander.helper.ChatMessageConverter
 import com.android.personalcontext.understander.helper.InsightCollectionUtils.toInsightCollectionOrNull
 import java.util.concurrent.Executor
 import javax.inject.Inject
@@ -80,7 +80,7 @@ class ChatUnderstanderService : ContextUnderstanderService() {
         val conversationData = conversationEvent.conversationData
         val chatMessagesProtoList = mutableListOf<ChatMessage>()
         for (chatMessage in conversationData.chatMessages) {
-            val chatMessageProto = toMessage(chatMessage)
+            val chatMessageProto = ChatMessageConverter.toMessage(chatMessage)
             chatMessagesProtoList.add(chatMessageProto)
         }
 
@@ -102,19 +102,6 @@ class ChatUnderstanderService : ContextUnderstanderService() {
         Log.i(TAG, "Posting insights to understood: ${outputInsights.size} $outputInsights")
         val insightCollection = outputInsights.toInsightCollectionOrNull()
         return listOfNotNull(insightCollection)
-    }
-
-    private fun toMessage(chatMessageData: ChatMessageData): ChatMessage {
-        val messageBuilder = ChatMessage.newBuilder()
-        messageBuilder.text = chatMessageData.text
-        messageBuilder.authorName = chatMessageData.author
-        messageBuilder.referenceTimeMillis = chatMessageData.referenceTime.toEpochMilli()
-        messageBuilder.isOutgoingMessage = chatMessageData.isOutgoingMessage
-        chatMessageData.contentCaptureData?.apply {
-            messageBuilder.timestamp = rawTimeString
-            messageBuilder.date = rawDateString
-        }
-        return messageBuilder.build()
     }
 
     private companion object {
