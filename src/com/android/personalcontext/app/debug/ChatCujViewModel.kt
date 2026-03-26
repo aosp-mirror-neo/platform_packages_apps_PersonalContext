@@ -18,13 +18,19 @@ package com.android.personalcontext.app.debug
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.android.personalcontext.autofill.proto.AutofillCandidateRequest
+import com.android.personalcontext.autofill.proto.AutofillCandidateResponse
+import com.android.personalcontext.autofill.proto.ContentSelector
 import com.android.personalcontext.notification.proto.ChatNotificationMessages
 import com.android.personalcontext.notification.proto.NotificationSuggestionRequest
+import com.android.personalcontext.requesthandler.AutofillRequestHandler
 import com.android.personalcontext.requesthandler.ChatMagicActionsRequestHandler
 import com.android.personalcontext.requesthandler.ChatMagicRecallRequestHandler
 import com.android.personalcontext.requesthandler.NotificationRequestHandler
 import com.android.personalcontext.requesthandler.NotificationRequestHandler.NotificationSuggestionResponse
 import com.android.personalcontext.shared.proto.ChatDataProto.ChatMessage
+import com.android.personalcontext.shared.proto.ConversationInfo
+import com.android.personalcontext.shared.proto.ConversationSnapshot
 import com.android.personalcontext.task.processor.magicactions.MagicActionsTaskResponse
 import com.android.personalcontext.task.processor.magicrecall.ChatMagicRecallTaskResponse
 import javax.inject.Inject
@@ -40,6 +46,7 @@ constructor(
     private val magicRecallHandler: ChatMagicRecallRequestHandler,
     private val magicActionHandler: ChatMagicActionsRequestHandler,
     private val notificationHandler: NotificationRequestHandler,
+    private val autofillHandler: AutofillRequestHandler,
 ) : ViewModel() {
 
     private val _chatMRResult = MutableStateFlow<ChatMagicRecallTaskResponse?>(null)
@@ -49,6 +56,8 @@ constructor(
     private val _notificationResult = MutableStateFlow<NotificationSuggestionResponse?>(null)
     val notificationResult: StateFlow<NotificationSuggestionResponse?> =
         _notificationResult.asStateFlow()
+    private val _autofillMRResult = MutableStateFlow<AutofillCandidateResponse?>(null)
+    val autofillMRResult: StateFlow<AutofillCandidateResponse?> = _autofillMRResult.asStateFlow()
 
     fun onChatMRClicked(query: String) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -95,6 +104,45 @@ constructor(
                     buildSampleMANotificationRequest()
                 }
             _notificationResult.value = notificationHandler.handleRequest(notification)
+        }
+    }
+
+    fun onAutofillMRClicked(query: String) {
+        viewModelScope.launch(Dispatchers.IO) {
+            val messages =
+                if (query.isNotBlank()) {
+                    buildCustomChatMessages(query)
+                } else {
+                    buildSampleMRChatMessages()
+                }
+
+            val request =
+                AutofillCandidateRequest.newBuilder()
+                    .setRequestId(AUTOFILL_REQUEST_ID)
+                    .setAutofillId(AUTOFILL_ID)
+                    .setAutofillRequestTimestampMs(System.currentTimeMillis())
+                    .setCurrentTargetSlot(
+                        ContentSelector.newBuilder()
+                            .setActivityName(AUTOFILL_WHATSAPP_ACTIVITY)
+                            .setPackageName(AUTOFILL_WHATSAPP_PACKAGE)
+                            .build()
+                    )
+                    .setSkipPendingIntentGeneration(true)
+                    .setConversationInfo(
+                        ConversationInfo.newBuilder()
+                            .setConversationSnapshot(
+                                ConversationSnapshot.newBuilder()
+                                    .setCaptureTimestampMs(System.currentTimeMillis())
+                                    .addAllChatMessages(messages)
+                                    .setIsLastMessageFromTheUser(
+                                        messages.lastOrNull()?.isOutgoingMessage ?: false
+                                    )
+                                    .build()
+                            )
+                            .build()
+                    )
+                    .build()
+            _autofillMRResult.value = autofillHandler.handleRequest(request)
         }
     }
 
@@ -248,5 +296,12 @@ constructor(
         return NotificationSuggestionRequest.newBuilder()
             .setChatNotificationMessages(chatNotificationMessages)
             .build()
+    }
+
+    private companion object {
+        const val AUTOFILL_REQUEST_ID = "413256a9-b13c-4dcd-9b7d-1c6394da90f4"
+        const val AUTOFILL_ID = "1073741824"
+        const val AUTOFILL_WHATSAPP_ACTIVITY = "com.whatsapp.Conversation"
+        const val AUTOFILL_WHATSAPP_PACKAGE = "com.whatsapp"
     }
 }

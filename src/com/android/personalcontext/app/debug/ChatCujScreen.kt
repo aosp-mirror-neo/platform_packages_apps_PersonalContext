@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.android.personalcontext.Flags.enableAutofillPrototype
 
 @Composable
 fun ChatCujScreen(viewModel: ChatCujViewModel = viewModel()) {
@@ -45,6 +46,7 @@ fun ChatCujScreen(viewModel: ChatCujViewModel = viewModel()) {
     val chatMRResult by viewModel.chatMRResult.collectAsState()
     val chatMAResult by viewModel.chatMAResult.collectAsState()
     val notificationResult by viewModel.notificationResult.collectAsState()
+    val autofillResult by viewModel.autofillMRResult.collectAsState()
 
     Column(
         modifier = Modifier.fillMaxSize().padding(16.dp).verticalScroll(rememberScrollState()),
@@ -91,6 +93,21 @@ fun ChatCujScreen(viewModel: ChatCujViewModel = viewModel()) {
         notificationResult?.let { result ->
             Spacer(modifier = Modifier.height(8.dp))
             Text(text = "Notification result=$result")
+        }
+
+        if (enableAutofillPrototype()) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Button(onClick = { viewModel.onAutofillMRClicked(inputText) }) {
+                Text("Trigger Magic Recall from Autofill")
+            }
+            autofillResult?.let { result ->
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text =
+                        "Autofill MR result=$result, text=${result.candidatesList.firstOrNull()?.entity?.name}"
+                )
+            }
         }
     }
 }
