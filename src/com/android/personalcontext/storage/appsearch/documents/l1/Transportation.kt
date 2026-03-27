@@ -29,9 +29,11 @@ import androidx.appsearch.app.EmbeddingVector
 
 /* A transportation entity. */
 @Document
-class Transportation(
+data class Transportation(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Context */
   @DocumentProperty(
@@ -48,7 +50,7 @@ class Transportation(
         "location.geoCoordinates",
       ]
   )
-  val provider: Business,
+  val provider: Business? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val type: String? = null,
   @TransportationStatus
@@ -60,7 +62,21 @@ class Transportation(
   val confirmationNumber: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
   val transportationNumber: String? = null,
-  @DocumentProperty(indexNestedProperties = true) val vehicle: Vehicle? = null,
+  @DocumentProperty(
+    indexableNestedPropertiesList =
+      [
+        "vin",
+        "licensePlate",
+        "makeModel",
+        "year",
+        "registrationNumber",
+        "issuingState",
+        "registrationExpirationDateTime",
+        "issuerName",
+        "issuerCountry",
+      ]
+  )
+  val vehicle: Vehicle? = null,
 
   /** Departure */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -74,7 +90,8 @@ class Transportation(
   val departureTerminal: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val departureGatePlatform: String? = null,
-  @DocumentProperty(indexNestedProperties = true) val departureDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val departureDateTime: DateTime? = null,
 
   /** Arrival */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -88,7 +105,8 @@ class Transportation(
   val arrivalTerminal: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val arrivalGatePlatform: String? = null,
-  @DocumentProperty(indexNestedProperties = true) val arrivalDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val arrivalDateTime: DateTime? = null,
 
   /** Seat Assignment */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

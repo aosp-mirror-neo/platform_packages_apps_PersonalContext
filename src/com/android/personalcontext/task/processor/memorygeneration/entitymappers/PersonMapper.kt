@@ -39,8 +39,8 @@ object PersonMapper : AceDocumentMapper<Person> {
         documentIdGenerator: UuidGenerator<String>,
     ): Person {
         var fullName: String? = null
-        var email: EmailAddress? = null
-        var phoneNumber: PhoneNumber? = null
+        val emails = mutableListOf<EmailAddress>()
+        val phoneNumbers = mutableListOf<PhoneNumber>()
         val addresses = mutableListOf<Address>()
         var birthday: DateTime? = null
         var driversLicense: IdDocument? = null
@@ -59,36 +59,27 @@ object PersonMapper : AceDocumentMapper<Person> {
 
                 EntityType.PERSON_EMAIL,
                 EntityType.PERSONAL_INFO_EMAIL_ADDRESS -> {
-                    if (email == null) {
-                        email =
-                            EmailAddress(
-                                id = documentIdGenerator.randomUUID(),
-                                namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
-                                emailAddress = value,
-                                type = EmailAddress.EMAIL_ADDRESS_TYPE_OTHER,
-                            )
-                    } else {
-                        Log.w(TAG, "Multiple emails found for $value, only using the first one.")
-                    }
+                    emails.add(
+                        EmailAddress(
+                            id = documentIdGenerator.randomUUID(),
+                            namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
+                            emailAddress = value,
+                            type = EmailAddress.EMAIL_ADDRESS_TYPE_OTHER,
+                        )
+                    )
                 }
 
                 EntityType.PERSON_PHONE,
                 EntityType.PERSONAL_INFO_PHONE_NUMBER,
                 EntityType.DIALER_PHONE_NUMBER -> {
-                    if (phoneNumber == null) {
-                        phoneNumber =
-                            PhoneNumber(
-                                id = documentIdGenerator.randomUUID(),
-                                namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
-                                phoneNumber = value,
-                                type = PhoneNumber.PHONE_NUMBER_TYPE_OTHER,
-                            )
-                    } else {
-                        Log.w(
-                            TAG,
-                            "Multiple phone numbers found for $value, only using the first one.",
+                    phoneNumbers.add(
+                        PhoneNumber(
+                            id = documentIdGenerator.randomUUID(),
+                            namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
+                            phoneNumber = value,
+                            type = PhoneNumber.PHONE_NUMBER_TYPE_OTHER,
                         )
-                    }
+                    )
                 }
 
                 EntityType.PERSON_ADDRESS,
@@ -158,8 +149,8 @@ object PersonMapper : AceDocumentMapper<Person> {
             namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
             summary = summary,
             fullName = fullName,
-            email = email,
-            phoneNumber = phoneNumber,
+            email = emails,
+            phoneNumber = phoneNumbers,
             address = addresses,
             birthday = birthday,
             driversLicense = driversLicense,

@@ -27,11 +27,11 @@ data class EmailAddress(
   @Document.Namespace val namespace: String,
   /** The email address. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
-  val emailAddress: String,
+  val emailAddress: String? = null,
   /** The type of the email address. */
   @EmailAddressType
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
-  val type: String,
+  val type: String? = null,
   /** The custom type of the email address. Set when [type] is [EMAIL_ADDRESS_TYPE_CUSTOM]. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val customType: String? = null,

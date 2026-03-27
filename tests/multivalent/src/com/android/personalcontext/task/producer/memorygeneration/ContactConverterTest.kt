@@ -30,6 +30,7 @@ import com.android.personalcontext.storage.l0data.ContactL0Data
 import com.android.personalcontext.storage.l0data.MessageL0Data
 import com.google.common.truth.Truth.assertThat
 import java.time.Instant
+import kotlin.test.assertNotNull
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -61,15 +62,17 @@ class ContactConverterTest {
         assertThat(person?.fullName).isEqualTo(FULL_NAME)
         assertThat(person?.tag).isEqualTo(FULL_NAME)
 
-        person?.phoneNumber?.let {
-            assertThat(it.phoneNumber).isEqualTo("01234567890")
-            assertThat(it.type).isEqualTo(PhoneNumber.PHONE_NUMBER_TYPE_MOBILE)
-        }
+        val phoneNumbers = person?.phoneNumber
+        assertNotNull(phoneNumbers)
+        assertThat(phoneNumbers?.size).isEqualTo(1)
+        assertThat(phoneNumbers?.first()?.phoneNumber).isEqualTo("01234567890")
+        assertThat(phoneNumbers?.first()?.type).isEqualTo(PhoneNumber.PHONE_NUMBER_TYPE_MOBILE)
 
-        person?.email?.let {
-            assertThat(it.emailAddress).isEqualTo("john.doe@android.com")
-            assertThat(it.type).isEqualTo(EmailAddress.EMAIL_ADDRESS_TYPE_WORK)
-        }
+        val emails = person?.email
+        assertNotNull(emails)
+        assertThat(emails?.size).isEqualTo(1)
+        assertThat(emails?.first()?.emailAddress).isEqualTo("john.doe@android.com")
+        assertThat(emails?.first()?.type).isEqualTo(EmailAddress.EMAIL_ADDRESS_TYPE_WORK)
 
         assertThat(person?.lastUpdateTimeMs).isEqualTo(CREATION_TIMESTAMP)
         assertThat(person?.externalUri).isEqualTo(Uri.parse(EXTERNAL_URI_STR))
