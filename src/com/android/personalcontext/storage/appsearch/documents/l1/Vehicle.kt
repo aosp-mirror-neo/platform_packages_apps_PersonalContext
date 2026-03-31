@@ -30,6 +30,8 @@ import androidx.appsearch.app.EmbeddingVector
 data class Vehicle(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Vehicle info */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
@@ -45,9 +47,10 @@ data class Vehicle(
   val registrationNumber: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val issuingState: String? = null,
-  @DocumentProperty(indexNestedProperties = true)
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
   val registrationExpirationDateTime: DateTime? = null,
-  @DocumentProperty(indexNestedProperties = true) val registrationIssueDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val registrationIssueDateTime: DateTime? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val issuerName: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

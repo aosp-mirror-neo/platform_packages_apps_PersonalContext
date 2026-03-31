@@ -16,6 +16,7 @@
 package com.android.personalcontext.storage.appsearch.documents.l1
 
 import androidx.appsearch.annotation.Document
+import androidx.appsearch.annotation.Document.DocumentProperty
 import androidx.appsearch.annotation.Document.EmbeddingProperty
 import androidx.appsearch.annotation.Document.LongProperty
 import androidx.appsearch.annotation.Document.StringProperty
@@ -29,6 +30,8 @@ import androidx.appsearch.app.EmbeddingVector
 data class Credentials(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val name: String? = null,
   @StringProperty val password: String? = null,

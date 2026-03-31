@@ -32,6 +32,8 @@ import androidx.appsearch.app.EmbeddingVector
 data class Event(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Event context */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -40,17 +42,23 @@ data class Event(
   val type: String? = null,
 
   /** Event timing */
-  @DocumentProperty(indexNestedProperties = true) val startDateTime: DateTime? = null,
-  @DocumentProperty(indexNestedProperties = true) val endDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val startDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val endDateTime: DateTime? = null,
   @EventStatus
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
   val eventStatus: String? = null,
 
   /** Event location */
-  @DocumentProperty(indexNestedProperties = true) val location: Location? = null,
+  @DocumentProperty(
+    indexableNestedPropertiesList =
+      ["name", "alias", "placeId.placeId", "address", "geoCoordinates"]
+  )
+  val location: Location? = null,
 
   /** Event virtual */
-  @StringProperty() val virtualUrl: String? = null,
+  @StringProperty val virtualUrl: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val virtualPlatform: String? = null,
 
@@ -64,15 +72,17 @@ data class Event(
   val confirmationNumber: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val seatAssignment: String? = null,
-  @DocumentProperty(indexNestedProperties = true) val price: CurrencyUnit? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["value", "displayValue"])
+  val price: CurrencyUnit? = null,
 
   /** Event Contact */
-  @DocumentProperty(indexNestedProperties = true) val contactPhone: List<PhoneNumber> = emptyList(),
-  @DocumentProperty(indexNestedProperties = true)
+  @DocumentProperty(indexableNestedPropertiesList = ["phoneNumber", "type", "customType"])
+  val contactPhone: List<PhoneNumber> = emptyList(),
+  @DocumentProperty(indexableNestedPropertiesList = ["emailAddress", "type", "customType"])
   val contactEmail: List<EmailAddress> = emptyList(),
 
   /** Event organizer */
-  @DocumentProperty(indexNestedProperties = true) val organizer: Organization? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["name"]) val organizer: Organization? = null,
 
   /** Event people */
   @DocumentProperty(

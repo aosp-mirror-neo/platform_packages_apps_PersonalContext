@@ -25,10 +25,33 @@ import androidx.appsearch.app.AppSearchSchema.StringPropertyConfig
 data class Account(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
+
+  // The full, plain text name of the account. For example, "test.account7@gmail.com".
+  @StringProperty(
+    indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES,
+    tokenizerType = StringPropertyConfig.TOKENIZER_TYPE_RFC822,
+  )
   val accountName: String? = null,
+
+  // The handle of the account. For example, "test.account7".
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val accountHandle: String? = null,
+
+  // A unique id associated with this account. For example, the obfuscated Gaia id.
+  @StringProperty(
+    indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS,
+    tokenizerType = StringPropertyConfig.TOKENIZER_TYPE_VERBATIM,
+  )
+  val accountId: String? = null,
+
+  // The type of account. In this case, almost always "com.google".
+  @StringProperty(
+    indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS,
+    tokenizerType = StringPropertyConfig.TOKENIZER_TYPE_VERBATIM,
+  )
+  val accountType: String? = null,
+
+  // Service that owns the account (ex. Netflix, Spotify, etc.)
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val serviceName: String? = null,
   @StringProperty(serializer = UriAsStringSerializer::class) val profileUrl: Uri? = null,
