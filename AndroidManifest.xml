@@ -21,12 +21,9 @@
     package="com.android.personalcontext">
 
     <uses-permission android:name="android.permission.INTERACT_ACROSS_USERS" />
-    <uses-permission android:name="android.permission.PERSONAL_CONTEXT_HOST_INSIGHT_SURFACE" />
-    <uses-permission android:name="android.permission.PERSONAL_CONTEXT_PUBLISH_HINTS"/>
     <uses-permission android:name="android.permission.PERSONAL_CONTEXT_PUBLISH_INSIGHTS"/>
     <uses-permission android:name="android.permission.PERSONAL_CONTEXT_READ_SETTINGS" />
     <uses-permission android:name="android.permission.PERSONAL_CONTEXT_RECEIVE_HINTS"/>
-    <uses-permission android:name="android.permission.PERSONAL_CONTEXT_RECEIVE_INSIGHTS" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
     <!-- TODO(b/487602794): Pre-grant this as part of system image -->
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
