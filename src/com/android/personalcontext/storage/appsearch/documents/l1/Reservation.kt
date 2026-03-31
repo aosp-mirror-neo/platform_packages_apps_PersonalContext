@@ -31,6 +31,8 @@ import androidx.appsearch.app.EmbeddingVector
 data class Reservation(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Context */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES) val name: String,
@@ -46,8 +48,10 @@ data class Reservation(
   val platform: String? = null,
 
   /** Timing */
-  @DocumentProperty(indexNestedProperties = true) val startDateTime: DateTime? = null,
-  @DocumentProperty(indexNestedProperties = true) val endDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val startDateTime: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val endDateTime: DateTime? = null,
 
   /** Details */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
@@ -63,8 +67,10 @@ data class Reservation(
   @DocumentProperty(indexableNestedPropertiesList = ["name", "alias"]) val venue: Location? = null,
 
   /** Contact */
-  @DocumentProperty(indexNestedProperties = true) val contactPhone: PhoneNumber? = null,
-  @DocumentProperty(indexNestedProperties = true) val contactEmail: EmailAddress? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["phoneNumber", "type", "customType"])
+  val contactPhone: PhoneNumber? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["emailAddress", "type", "customType"])
+  val contactEmail: EmailAddress? = null,
 
   /** Guest */
   @DocumentProperty() val holder: Person? = null,

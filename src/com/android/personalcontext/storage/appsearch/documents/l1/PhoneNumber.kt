@@ -27,11 +27,11 @@ data class PhoneNumber(
   @Document.Namespace val namespace: String,
   /** The phone number itself. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
-  val phoneNumber: String,
+  val phoneNumber: String? = null,
   /** The type of the phone number. */
   @PhoneNumberType
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
-  val type: String,
+  val type: String? = null,
   /** The custom type of the phone number. Set when [type] is [PHONE_NUMBER_TYPE_CUSTOM]. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val customType: String? = null,

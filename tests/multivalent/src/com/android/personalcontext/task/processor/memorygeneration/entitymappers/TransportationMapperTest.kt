@@ -43,7 +43,7 @@ class TransportationMapperTest {
         assertThat(transportation.namespace)
             .isEqualTo(Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME)
         assertThat(transportation.provider).isNotNull()
-        assertThat(transportation.provider.name).isEqualTo("UNKNOWN")
+        assertThat(transportation.provider?.name).isEqualTo("UNKNOWN")
         assertThat(transportation.departureLocation).isNull()
         assertThat(transportation.arrivalLocation).isNull()
     }
@@ -140,7 +140,7 @@ class TransportationMapperTest {
         val transportation = mapper.map(summary, entities, documentIdGenerator)
 
         assertThat(transportation.summary).isEqualTo(summary)
-        assertThat(transportation.provider.name).isEqualTo("United Airlines")
+        assertThat(transportation.provider?.name).isEqualTo("United Airlines")
         assertThat(transportation.type).isEqualTo("Flight")
         assertThat(transportation.status).isEqualTo(Transportation.TRANSPORTATION_STATUS_ACTIVE)
         assertThat(transportation.transportationNumber).isEqualTo("UA123")

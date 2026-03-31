@@ -31,22 +31,40 @@ import androidx.appsearch.app.EmbeddingVector
 data class Coupon(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Coupon data */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
   val couponCode: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val offerDescription: String? = null,
-  @DocumentProperty(indexNestedProperties = true) val business: Business? = null,
+  @DocumentProperty(
+    indexableNestedPropertiesList =
+      [
+        "name",
+        "brandName",
+        "alias",
+        "organization.name",
+        "location.name",
+        "location.alias",
+        "location.placeId.placeId",
+        "location.address",
+        "location.geoCoordinates",
+      ]
+  )
+  val business: Business? = null,
 
   /** Validity */
-  @DocumentProperty(indexNestedProperties = true) val expirationDate: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val expirationDate: DateTime? = null,
   @BooleanProperty val isRedeemed: Boolean? = null,
 
   /** Applicability */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val eligibleCategories: List<String>? = null,
-  @DocumentProperty(indexNestedProperties = true) val minimumSpend: CurrencyUnit? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["value", "displayValue"])
+  val minimumSpend: CurrencyUnit? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val restrictionSummary: String? = null,
 

@@ -32,6 +32,8 @@ import androidx.appsearch.app.EmbeddingVector
 data class Product(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
+  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
+  val account: Account? = null,
 
   /** Identity */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
