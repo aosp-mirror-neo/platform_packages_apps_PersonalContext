@@ -33,8 +33,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Order(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /** Context */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
@@ -42,8 +40,7 @@ data class Order(
   @OrderStatus
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
   val orderStatus: String? = null,
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val orderDateTime: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val orderDateTime: DateTime? = null,
   @DocumentProperty(
     indexableNestedPropertiesList =
       [
@@ -61,22 +58,7 @@ data class Order(
   val merchantBusiness: Business? = null,
 
   /** Content */
-  @DocumentProperty(
-    indexableNestedPropertiesList =
-      [
-        "productName",
-        "brand",
-        "categoryGcid",
-        "productUrl",
-        "imageUrl",
-        "price.value",
-        "price.displayValue",
-        "color",
-        "size",
-        "modelNumber",
-      ]
-  )
-  val orderedItems: List<Product>? = null,
+  @DocumentProperty(indexNestedProperties = true) val orderedItems: List<Product>? = null,
   @LongProperty(indexingType = LongPropertyConfig.INDEXING_TYPE_RANGE) val itemCount: Long? = null,
 
   /** Logistics */
@@ -102,30 +84,15 @@ data class Order(
     serializer = UriAsStringSerializer::class,
   )
   val trackingUrl: Uri? = null,
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val deliveryDateTime: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val deliveryDateTime: DateTime? = null,
 
   /** Returns */
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val returnDeadline: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val returnDeadline: DateTime? = null,
   @BooleanProperty val isReturnable: Boolean? = null,
 
   /** Totals */
-  @DocumentProperty(indexableNestedPropertiesList = ["value", "displayValue"])
-  val totalPrice: CurrencyUnit? = null,
-  @DocumentProperty(
-    indexableNestedPropertiesList =
-      [
-        "formattedAddress",
-        "addressLine1",
-        "addressLine2",
-        "city",
-        "stateRegion",
-        "zipPostalCode",
-        "countryCode",
-      ]
-  )
-  val shippingAddress: Address? = null,
+  @DocumentProperty(indexNestedProperties = true) val totalPrice: CurrencyUnit? = null,
+  @DocumentProperty(indexNestedProperties = true) val shippingAddress: Address? = null,
 
   /** Summary and context data for the order. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

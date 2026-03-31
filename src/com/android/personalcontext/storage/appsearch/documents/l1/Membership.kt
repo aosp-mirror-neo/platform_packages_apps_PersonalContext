@@ -30,8 +30,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Membership(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /** Membership ID */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -67,8 +65,7 @@ data class Membership(
   /** Membership Details */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val membershipTier: String? = null,
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val expirationDate: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val expirationDate: DateTime? = null,
 
   /** Digital Pass Link */
   @DocumentProperty(indexNestedProperties = true) val digitalPass: DigitalPass? = null,

@@ -134,9 +134,11 @@ class ContactConverter @Inject constructor(private val timeSource: TimeSource) {
                 fullName = doc.name,
                 givenName = doc.givenName,
                 familyName = doc.familyName,
-                email = emailAddresses,
+                // TODO(b/490323647): Map to list when OS Agent Cache schema updated
+                email = emailAddresses.firstOrNull(),
                 // birthday = TimeUtils.parseBirthdayToDateTime(doc.birthday),
-                phoneNumber = phoneNumbers,
+                // TODO(b/490323647): Map to list when OS Agent Cache schema updated
+                phoneNumber = phoneNumbers.firstOrNull(),
                 // relationshipType = relation,
                 summary = summary,
                 tag = name.ifBlank { "The contact" },

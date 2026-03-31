@@ -28,10 +28,10 @@ data class IdDocument(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
-  val idNumber: String? = null,
+  val idNumber: String,
   @IdDocumentType
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
-  val type: String? = null,
+  val type: String,
   /** The custom type of the ID. Set when [type] is [ID_DOCUMENT_TYPE_CUSTOM]. */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
   val customType: String? = null,
@@ -39,10 +39,8 @@ data class IdDocument(
   val issuingCountry: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val issuingRegion: String? = null,
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val issuingDate: DateTime? = null,
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val expirationDate: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val issuingDate: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val expirationDate: DateTime? = null,
   @BooleanProperty val isSpii: Boolean? = true,
 ) {
   companion object {

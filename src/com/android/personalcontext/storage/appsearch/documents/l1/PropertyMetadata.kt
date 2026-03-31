@@ -16,7 +16,6 @@
 package com.android.personalcontext.storage.appsearch.documents.l1
 
 import androidx.appsearch.annotation.Document
-import androidx.appsearch.annotation.Document.DocumentProperty
 import androidx.appsearch.annotation.Document.EmbeddingProperty
 import androidx.appsearch.annotation.Document.LongProperty
 import androidx.appsearch.annotation.Document.StringProperty
@@ -26,12 +25,9 @@ import androidx.appsearch.app.EmbeddingVector
 
 /** Metadata for entity property. */
 @Document
-data class PropertyMetadata(
+class PropertyMetadata(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
-
   // List of indices associated with the top-level entity deeplinks.
   @LongProperty val deeplinks: List<Long> = emptyList(),
   @StringProperty(
