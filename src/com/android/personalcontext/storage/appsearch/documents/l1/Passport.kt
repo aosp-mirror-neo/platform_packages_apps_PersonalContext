@@ -27,11 +27,13 @@ data class Passport(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_EXACT_TERMS)
-  val passportNumber: String,
+  val passportNumber: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
-  val issuingCountry: String,
-  @DocumentProperty(indexNestedProperties = true) val expirationDate: DateTime? = null,
-  @DocumentProperty(indexNestedProperties = true) val issueDate: DateTime? = null,
+  val issuingCountry: String? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val expirationDate: DateTime? = null,
+  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
+  val issueDate: DateTime? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val gender: String? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

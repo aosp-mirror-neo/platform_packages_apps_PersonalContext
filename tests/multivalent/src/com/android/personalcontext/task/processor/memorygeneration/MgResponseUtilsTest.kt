@@ -330,7 +330,7 @@ class MgResponseUtilsTest {
                 Person(
                     namespace = Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME,
                     id = PERSON_ID,
-                    phoneNumber = expectedPhoneNumberDoc,
+                    phoneNumber = listOf(expectedPhoneNumberDoc),
                 )
             )
 
