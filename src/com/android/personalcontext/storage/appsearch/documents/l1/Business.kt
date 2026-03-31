@@ -31,8 +31,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Business(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /** Name */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -46,9 +44,8 @@ data class Business(
   @DocumentProperty(indexNestedProperties = true) val organization: Organization? = null,
 
   /** Contact Information */
-  @DocumentProperty(indexableNestedPropertiesList = ["phoneNumber", "type", "customType"])
-  val phoneNumbers: List<PhoneNumber> = emptyList(),
-  @DocumentProperty(indexableNestedPropertiesList = ["emailAddress", "type", "customType"])
+  @DocumentProperty(indexNestedProperties = true) val phoneNumbers: List<PhoneNumber> = emptyList(),
+  @DocumentProperty(indexNestedProperties = true)
   val supportEmail: List<EmailAddress> = emptyList(),
   @StringProperty(
     indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES,

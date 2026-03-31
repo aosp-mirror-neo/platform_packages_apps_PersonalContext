@@ -32,8 +32,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Person(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /** Name */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -44,70 +42,25 @@ data class Person(
   val familyName: String? = null,
 
   /** Email */
-  @DocumentProperty(indexableNestedPropertiesList = ["emailAddress", "type", "customType"])
-  val email: List<EmailAddress> = emptyList(),
+  @DocumentProperty(indexNestedProperties = true) val email: EmailAddress? = null,
 
   /** Birthday */
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val birthday: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val birthday: DateTime? = null,
 
   /** Driver's license */
-  @DocumentProperty(
-    indexableNestedPropertiesList =
-      [
-        "idNumber",
-        "type",
-        "customType",
-        "issuingCountry",
-        "issuingRegion",
-        "issuingDate.timestamp",
-        "issuingDate.displayTime",
-        "expirationDate.timestamp",
-        "expirationDate.displayTime",
-      ]
-  )
-  val driversLicense: IdDocument? = null,
+  @DocumentProperty(indexNestedProperties = true) val driversLicense: IdDocument? = null,
 
   /** ID Documents */
-  @DocumentProperty(
-    indexableNestedPropertiesList =
-      [
-        "idNumber",
-        "type",
-        "customType",
-        "issuingCountry",
-        "issuingRegion",
-        "issuingDate.timestamp",
-        "issuingDate.displayTime",
-        "expirationDate.timestamp",
-        "expirationDate.displayTime",
-      ]
-  )
-  val idDocuments: List<IdDocument> = emptyList(),
+  @DocumentProperty(indexNestedProperties = true) val idDocuments: List<IdDocument> = emptyList(),
 
   /** Passport */
-  @DocumentProperty(
-    indexableNestedPropertiesList =
-      [
-        "passportNumber",
-        "issuingCountry",
-        "issueDate.timestamp",
-        "issueDate.displayTime",
-        "expirationDate.timestamp",
-        "expirationDate.displayTime",
-        "gender",
-        "issuedBy",
-      ]
-  )
-  val passport: Passport? = null,
+  @DocumentProperty(indexNestedProperties = true) val passport: Passport? = null,
 
   /** Phone */
-  @DocumentProperty(indexableNestedPropertiesList = ["phoneNumber", "type", "customType"])
-  val phoneNumber: List<PhoneNumber> = emptyList(),
+  @DocumentProperty(indexNestedProperties = true) val phoneNumber: PhoneNumber? = null,
 
   /** Address */
-  @DocumentProperty(indexableNestedPropertiesList = ["address", "type", "customType"])
-  val address: List<Address> = emptyList(),
+  @DocumentProperty(indexNestedProperties = true) val address: List<Address> = emptyList(),
 
   /** Relationship */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

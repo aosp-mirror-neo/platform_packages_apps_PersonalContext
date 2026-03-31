@@ -16,7 +16,6 @@
 package com.android.personalcontext.storage.appsearch.documents.l1
 
 import androidx.appsearch.annotation.Document
-import androidx.appsearch.annotation.Document.DocumentProperty
 import androidx.appsearch.annotation.Document.EmbeddingProperty
 import androidx.appsearch.annotation.Document.LongProperty
 import androidx.appsearch.annotation.Document.StringProperty
@@ -30,8 +29,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Note(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /** Content */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)

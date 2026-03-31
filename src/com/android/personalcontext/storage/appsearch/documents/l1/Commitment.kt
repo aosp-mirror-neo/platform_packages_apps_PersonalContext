@@ -32,8 +32,6 @@ import androidx.appsearch.app.EmbeddingVector
 data class Commitment(
   @Document.Id val id: String,
   @Document.Namespace val namespace: String,
-  @DocumentProperty(indexableNestedPropertiesList = ["accountId", "accountName"])
-  val account: Account? = null,
 
   /* Context */
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
@@ -46,8 +44,7 @@ data class Commitment(
   val actionType: String? = null,
 
   /* Timing */
-  @DocumentProperty(indexableNestedPropertiesList = ["timestamp", "displayTime"])
-  val dateTime: DateTime? = null,
+  @DocumentProperty(indexNestedProperties = true) val dateTime: DateTime? = null,
   @StringProperty(indexingType = StringPropertyConfig.INDEXING_TYPE_PREFIXES)
   val triggeringCondition: String? = null,
 
