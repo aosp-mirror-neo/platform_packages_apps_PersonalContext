@@ -85,11 +85,11 @@
             android:exported="false"> <!-- android:theme="@style/transparentTheme" -->
         </activity>
 
+        <!-- TODO(b/487602794): Put behind the 'com.android.personalcontext.enable_autofill_prototype' flag -->
         <service
             android:name=".understander.AutofillUnderstanderServicePrototype"
             android:enabled="true"
             android:exported="true"
-            android:featureFlag="com.android.personalcontext.enable_autofill_prototype"
             android:permission="android.permission.BIND_CONTEXT_COMPONENT_SERVICE">
             <intent-filter>
                 <action android:name="android.service.personalcontext.UnderstanderService" />
