@@ -20,7 +20,9 @@ import androidx.core.net.toUri
 import com.android.personalcontext.common.utils.Constants
 import com.android.personalcontext.common.utils.MgResultData
 import com.android.personalcontext.common.utils.TimeSource
+import com.android.personalcontext.common.utils.TimeUtils
 import com.android.personalcontext.shared.ProducerErrorCode
+import com.android.personalcontext.storage.appsearch.documents.l0.SignificantDate
 import com.android.personalcontext.storage.appsearch.documents.l1.EmailAddress
 import com.android.personalcontext.storage.appsearch.documents.l1.Person
 import com.android.personalcontext.storage.appsearch.documents.l1.PhoneNumber
@@ -100,20 +102,41 @@ class ContactConverter @Inject constructor(private val timeSource: TimeSource) {
             }
         }
 
+        val birthdayDate =
+            doc.significantDates.firstOrNull { it.type == SignificantDate.TYPE_BIRTHDAY }
+        val parsedBirthday = TimeUtils.parseBirthdayToDateTime(birthdayDate?.rawDate?.trim())
+
         val summary =
             buildString {
                     if (name.isNotBlank()) {
                         append("The contact's full name is $name. ")
                     }
 
-                    append(contactPointSummaries.joinToString(" "))
+                    val joinedContactPointSummaries = contactPointSummaries.joinToString(" ")
+                    if (joinedContactPointSummaries.isNotBlank()) {
+                        append(joinedContactPointSummaries)
+                    }
+
+                    // Handle significant dates
+                    doc.significantDates.forEach { date ->
+                        val rawDate = date.rawDate?.trim() ?: ""
+                        if (rawDate.isNotBlank()) {
+                            val parsedDate = TimeUtils.parseBirthdayToDateTime(rawDate)
+                            val displayTime = parsedDate?.displayTime ?: rawDate
+                            val label =
+                                when (date.type) {
+                                    SignificantDate.TYPE_BIRTHDAY -> "birthday"
+                                    SignificantDate.TYPE_ANNIVERSARY -> "anniversary"
+                                    SignificantDate.TYPE_CUSTOM ->
+                                        date.customLabel?.takeIf { it.isNotBlank() }
+                                            ?: "significant date"
+                                    else -> "significant date"
+                                }
+                            append(" The contact's $label is recorded as $displayTime.")
+                        }
+                    }
 
                     // TODO(b/486095823): Need additional fields CL merged ag/38285862
-                    // val birthday = doc.birthday?.trim() ?: ""
-                    // if (birthday.isNotBlank()) {
-                    //     append(" The contact's birthday is recorded as $birthday.")
-                    // }
-                    //
                     // val relation = doc.relation ?: ""
                     // if (relation.isNotBlank()) {
                     //     append(" This contact is noted as their '$relation.'")
@@ -135,7 +158,7 @@ class ContactConverter @Inject constructor(private val timeSource: TimeSource) {
                 givenName = doc.givenName,
                 familyName = doc.familyName,
                 email = emailAddresses,
-                // birthday = TimeUtils.parseBirthdayToDateTime(doc.birthday),
+                birthday = parsedBirthday,
                 phoneNumber = phoneNumbers,
                 // relationshipType = relation,
                 summary = summary,

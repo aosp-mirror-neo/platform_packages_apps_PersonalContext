@@ -54,6 +54,9 @@ data class Contact(
     /** Relations to this Person (e.g., spouse, father). */
     @Document.StringProperty val relations: List<String> = emptyList(),
 
+    /** Significant dates (e.g. Birthday, Anniversary). */
+    @Document.DocumentProperty val significantDates: List<SignificantDate> = emptyList(),
+
     /** Notes about this Person. */
     @Document.StringProperty val notes: List<String> = emptyList(),
 

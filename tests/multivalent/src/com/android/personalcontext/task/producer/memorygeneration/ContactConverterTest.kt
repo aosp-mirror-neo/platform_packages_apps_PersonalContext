@@ -23,6 +23,7 @@ import com.android.personalcontext.shared.ProducerErrorCode
 import com.android.personalcontext.storage.appsearch.documents.l0.Contact
 import com.android.personalcontext.storage.appsearch.documents.l0.ContactPoint
 import com.android.personalcontext.storage.appsearch.documents.l0.Message
+import com.android.personalcontext.storage.appsearch.documents.l0.SignificantDate
 import com.android.personalcontext.storage.appsearch.documents.l1.EmailAddress
 import com.android.personalcontext.storage.appsearch.documents.l1.Person
 import com.android.personalcontext.storage.appsearch.documents.l1.PhoneNumber
@@ -78,12 +79,16 @@ class ContactConverterTest {
         assertThat(person.externalUri).isEqualTo(Uri.parse(EXTERNAL_URI_STR))
         assertThat(person.deeplinks.size).isEqualTo(1)
         assertThat(person.deeplinks.first()).isEqualTo(EXTERNAL_URI_STR)
+        assertThat(person.birthday?.displayTime).isEqualTo("4 March 1990")
 
         val expectedSummary =
             "The contact's full name is John Anthony Doe. " +
                 "There are 5 phone number(s) listed: 01234567890; +441234567890; 1234567890; 1234 567890; 44 1234 567890 (Mobile phone). " +
                 "There are 5 phone number(s) listed: 0987654321; +44987654321; 987654321; 9876 54321; 44 9876 54321 (Work phone). " +
                 "There is 1 email address(es) listed: john.doe@android.com (Work email). " +
+                "The contact's birthday is recorded as 4 March 1990. " +
+                "The contact's anniversary is recorded as 20 May. " +
+                "The contact's adoption day is recorded as 1 January 2020. " +
                 "This contact is marked as a favorite/starred."
 
         assertThat(person.summary).isEqualTo(expectedSummary)
@@ -103,6 +108,7 @@ class ContactConverterTest {
         assertThat(person?.summary).isEmpty()
         assertThat(person?.phoneNumber).isEmpty()
         assertThat(person?.email).isEmpty()
+        assertThat(person?.birthday).isNull()
     }
 
     @Test
@@ -131,6 +137,30 @@ class ContactConverterTest {
                 middleName = "Anthony",
                 familyName = "Doe",
                 isImportant = true,
+                significantDates =
+                    listOf(
+                        SignificantDate(
+                            id = "sig_date_1",
+                            namespace = "",
+                            rawDate = "1990-03-04",
+                            type = SignificantDate.TYPE_BIRTHDAY,
+                            customLabel = null,
+                        ),
+                        SignificantDate(
+                            id = "sig_date_2",
+                            namespace = "",
+                            rawDate = "--05-20",
+                            type = SignificantDate.TYPE_ANNIVERSARY,
+                            customLabel = null,
+                        ),
+                        SignificantDate(
+                            id = "sig_date_3",
+                            namespace = "",
+                            rawDate = "2020-01-01",
+                            type = SignificantDate.TYPE_CUSTOM,
+                            customLabel = "adoption day",
+                        ),
+                    ),
                 contactPoints =
                     listOf(
                         ContactPoint(
