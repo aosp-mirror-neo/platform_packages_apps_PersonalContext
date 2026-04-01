@@ -44,8 +44,8 @@ class PersonMapperTest {
         assertThat(person.id).isEqualTo(PERSON_ID)
         assertThat(person.namespace).isEqualTo(Constants.PERSONAL_CONTEXT_APPSEARCH_CONTEXT_NAME)
         assertThat(person.fullName).isNull()
-        assertThat(person.email).isNull()
-        assertThat(person.phoneNumber).isNull()
+        assertThat(person.email).isEmpty()
+        assertThat(person.phoneNumber).isEmpty()
         assertThat(person.address).isEmpty()
         assertThat(person.birthday).isNull()
         assertThat(person.driversLicense).isNull()
@@ -109,11 +109,13 @@ class PersonMapperTest {
 
         assertThat(person.email).isNotNull()
         assertThat(person.email?.map { it.emailAddress }).containsExactly("jane.smith@example.com")
-        assertThat(person.email?.map { it.type }).containsExactly(EmailAddress.EMAIL_ADDRESS_TYPE_OTHER)
+        assertThat(person.email?.map { it.type })
+            .containsExactly(EmailAddress.EMAIL_ADDRESS_TYPE_OTHER)
 
         assertThat(person.phoneNumber).isNotNull()
         assertThat(person.phoneNumber?.map { it.phoneNumber }).containsExactly("555-0101")
-        assertThat(person.phoneNumber?.map { it.type }).containsExactly(PhoneNumber.PHONE_NUMBER_TYPE_OTHER)
+        assertThat(person.phoneNumber?.map { it.type })
+            .containsExactly(PhoneNumber.PHONE_NUMBER_TYPE_OTHER)
 
         assertThat(person.address).hasSize(1)
         assertThat(person.address[0].formattedAddress).isEqualTo("123 Main St")
@@ -147,7 +149,8 @@ class PersonMapperTest {
             )
         val person = mapper.map("", entities, documentIdGenerator)
         assertThat(person.email).hasSize(2)
-        assertThat(person.email.map { it.emailAddress }).containsExactly("first@example.com", "second@example.com")
+        assertThat(person.email.map { it.emailAddress })
+            .containsExactly("first@example.com", "second@example.com")
     }
 
     @Test
@@ -167,7 +170,8 @@ class PersonMapperTest {
             )
         val person = mapper.map("", entities, documentIdGenerator)
         assertThat(person.phoneNumber).hasSize(2)
-        assertThat(person.phoneNumber.map { it.phoneNumber }).containsExactly("111-2222", "333-4444")
+        assertThat(person.phoneNumber.map { it.phoneNumber })
+            .containsExactly("111-2222", "333-4444")
     }
 
     @Test
