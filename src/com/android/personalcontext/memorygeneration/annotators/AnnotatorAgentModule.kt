@@ -24,5 +24,5 @@ import dagger.Module
 interface AnnotatorAgentModule {
     @Binds fun bindMgFilter(impl: MgFilterImpl): MgFilter
 
-    //    @Binds fun bindAnnotatorAgent(impl: AnnotatorAgentImpl): AnnotatorAgent
+    @Binds fun bindAnnotatorAgent(impl: AnnotatorAgentImpl): AnnotatorAgent
 }
