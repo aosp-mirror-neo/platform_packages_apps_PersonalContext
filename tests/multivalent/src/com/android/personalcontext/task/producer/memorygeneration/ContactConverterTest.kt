@@ -64,20 +64,20 @@ class ContactConverterTest {
 
         val phoneNumbers = person?.phoneNumber
         assertNotNull(phoneNumbers)
-        assertThat(phoneNumbers?.size).isEqualTo(1)
-        assertThat(phoneNumbers?.first()?.phoneNumber).isEqualTo("01234567890")
-        assertThat(phoneNumbers?.first()?.type).isEqualTo(PhoneNumber.PHONE_NUMBER_TYPE_MOBILE)
+        assertThat(phoneNumbers.size).isEqualTo(10)
+        assertThat(phoneNumbers.first().phoneNumber).isEqualTo("01234567890")
+        assertThat(phoneNumbers.first().type).isEqualTo(PhoneNumber.PHONE_NUMBER_TYPE_MOBILE)
 
-        val emails = person?.email
+        val emails = person.email
         assertNotNull(emails)
-        assertThat(emails?.size).isEqualTo(1)
-        assertThat(emails?.first()?.emailAddress).isEqualTo("john.doe@android.com")
-        assertThat(emails?.first()?.type).isEqualTo(EmailAddress.EMAIL_ADDRESS_TYPE_WORK)
+        assertThat(emails.size).isEqualTo(1)
+        assertThat(emails.first().emailAddress).isEqualTo("john.doe@android.com")
+        assertThat(emails.first().type).isEqualTo(EmailAddress.EMAIL_ADDRESS_TYPE_WORK)
 
-        assertThat(person?.lastUpdateTimeMs).isEqualTo(CREATION_TIMESTAMP)
-        assertThat(person?.externalUri).isEqualTo(Uri.parse(EXTERNAL_URI_STR))
-        assertThat(person?.deeplinks?.size).isEqualTo(1)
-        assertThat(person?.deeplinks?.first()).isEqualTo(EXTERNAL_URI_STR)
+        assertThat(person.lastUpdateTimeMs).isEqualTo(CREATION_TIMESTAMP)
+        assertThat(person.externalUri).isEqualTo(Uri.parse(EXTERNAL_URI_STR))
+        assertThat(person.deeplinks.size).isEqualTo(1)
+        assertThat(person.deeplinks.first()).isEqualTo(EXTERNAL_URI_STR)
 
         val expectedSummary =
             "The contact's full name is John Anthony Doe. " +
@@ -86,7 +86,7 @@ class ContactConverterTest {
                 "There is 1 email address(es) listed: john.doe@android.com (Work email). " +
                 "This contact is marked as a favorite/starred."
 
-        assertThat(person?.summary).isEqualTo(expectedSummary)
+        assertThat(person.summary).isEqualTo(expectedSummary)
     }
 
     @Test
@@ -101,8 +101,8 @@ class ContactConverterTest {
         assertThat(person?.fullName).isNull()
         assertThat(person?.tag).isEqualTo("The contact")
         assertThat(person?.summary).isEmpty()
-        assertThat(person?.phoneNumber).isNull()
-        assertThat(person?.email).isNull()
+        assertThat(person?.phoneNumber).isEmpty()
+        assertThat(person?.email).isEmpty()
     }
 
     @Test
