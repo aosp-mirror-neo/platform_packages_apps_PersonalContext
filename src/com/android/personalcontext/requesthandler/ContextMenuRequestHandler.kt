@@ -23,8 +23,7 @@ import com.android.personalcontext.common.task.SkippingReason
 import com.android.personalcontext.common.task.SkippingTaskRequest
 import com.android.personalcontext.common.task.TaskManager
 import com.android.personalcontext.common.task.TaskName
-import com.android.personalcontext.common.task.TaskUtils
-import com.android.personalcontext.common.task.waitUntilTaskResponseOccurred
+import com.android.personalcontext.common.task.waitUntilCompleted
 import com.android.personalcontext.contextmenu.proto.ContextMenuSuggestionRequest
 import com.android.personalcontext.magicactions.actions.ActionData
 import com.android.personalcontext.model.proto.ActionClassificationProto.ActionClassificationRequest
@@ -106,15 +105,15 @@ class ContextMenuRequestHandler @Inject internal constructor(private val taskMan
                 }
             },
         )
+        taskManager.sealSession(contextMenuSessionView.sessionId)
 
         // TODO: Using a Trampoline activity, we can return the INTENT task and capture the PARAM
         // task at a later time for optimization.
+        val sessionResults = contextMenuSessionView.waitUntilCompleted()
         val contextMenuMagicActionsTokenParamTaskResponse =
-            contextMenuSessionView
-                .waitUntilTaskResponseOccurred(
-                    CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_PARAM_TASK_COMPLETE_EVENT_KEY
-                )
-                ?.let { TaskUtils.cast<MagicActionsTaskResponse>(it) }
+            sessionResults.getTaskResponseOrNull<MagicActionsTaskResponse>(
+                CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_PARAM_TASK_NAME
+            )
 
         Log.d(
             TAG,
@@ -152,10 +151,6 @@ class ContextMenuRequestHandler @Inject internal constructor(private val taskMan
         val CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_INTENT_TASK_COMPLETE_EVENT_KEY =
             SessionEventKey.SessionTaskCompleteEventKey(
                 taskName = CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_INTENT_TASK_NAME
-            )
-        val CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_PARAM_TASK_COMPLETE_EVENT_KEY =
-            SessionEventKey.SessionTaskCompleteEventKey(
-                taskName = CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_PARAM_TASK_NAME
             )
 
         const val MAX_MAGIC_ACTIONS_GENERATION_COUNT = 1
