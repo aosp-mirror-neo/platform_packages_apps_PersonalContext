@@ -200,6 +200,9 @@ fun DebugDrawerContent(
                                 )
                         )
                     }
+                    DebugScreen.EmbeddedCuj -> {
+                        EmbeddedCujScreen()
+                    }
                 }
             }
         }
@@ -211,4 +214,5 @@ enum class DebugScreen(val label: String) {
     Entity("Entity Debug"),
     ChatCuj("CUJs"),
     MemoryGeneration("Memory Generation"),
+    EmbeddedCuj("Embedded CUJ"),
 }
