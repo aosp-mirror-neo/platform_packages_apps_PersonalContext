@@ -17,12 +17,15 @@
 package com.android.personalcontext.understander
 
 import android.content.Context
+import android.provider.DeviceConfig
 import android.service.personalcontext.hint.AutofillInlineRequestHint
 import android.service.personalcontext.hint.ContentCaptureConversationEvent
 import android.service.personalcontext.hint.ContentCaptureConversationHint
 import android.service.personalcontext.hint.HintFilter
 import android.service.personalcontext.hint.HintFilter.FILTER_TYPE_ALLOWED
+import android.service.personalcontext.hint.HintFilter.FILTER_TYPE_REQUIRED
 import android.service.personalcontext.hint.PublishedContextHint
+import android.service.personalcontext.hint.UserInputHint
 import android.service.personalcontext.insight.ContextInsight
 import android.service.personalcontext.insight.DisplayInsight
 import android.service.personalcontext.insight.InsightDisplayDetails
@@ -55,6 +58,20 @@ class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
     }
 
     override fun onInitializeFilter(): HintFilter {
+        // TODO(b/496475455): replace with enableAutofillPrototype() once the flag is available
+        if (
+            !DeviceConfig.getBoolean(
+                DEVICE_CONFIG_NAMESPACE,
+                DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED,
+                /*defaultValue=*/ false,
+            )
+        ) {
+            Log.i(TAG, "AutofillUnderstanderServicePrototype disabled by DeviceConfig")
+            return HintFilter.Builder()
+                .addHintType(UserInputHint::class.java, FILTER_TYPE_REQUIRED)
+                .build()
+        }
+
         return HintFilter.Builder()
             .addHintType(ContentCaptureConversationHint::class.java, FILTER_TYPE_ALLOWED)
             .addHintType(AutofillInlineRequestHint::class.java, FILTER_TYPE_ALLOWED)
@@ -65,6 +82,7 @@ class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
         hints: MutableList<PublishedContextHint>
     ): MutableList<ContextInsight> {
         Log.d(TAG, "Autofill onUnderstand: ${hints.size}")
+        Log.d(TAG, "Hint types: ${hints.map {it.contextHint.javaClass.simpleName}}")
         // Extract the first hint as only one hint is sent per request
         val hint = hints.firstOrNull() ?: return mutableListOf()
         return when (hint.contextHint) {
@@ -202,6 +220,9 @@ class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
 
     private companion object {
         const val TAG = "AutofillUnderstanderServicePrototype"
+
+        const val DEVICE_CONFIG_NAMESPACE = "personal_context"
+        const val DEVICE_CONFIG_AUTOFILL_PROTOTYPE_ENABLED = "autofill_prototype_enabled"
 
         var latestConversationSnapshotInfo: ConversationInfo = ConversationInfo.newBuilder().build()
     }
