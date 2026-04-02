@@ -39,6 +39,7 @@ import com.android.personalcontext.evaluation.impl.EvaluationAgentModule
 import com.android.personalcontext.evaluation.impl.EvaluationLoggerModule
 import com.android.personalcontext.evaluation.impl.EvaluationReceiver
 import com.android.personalcontext.memorygeneration.annotators.AnnotatorAgentModule
+import com.android.personalcontext.memorygeneration.annotators.MgPriorityClassifierModule
 import com.android.personalcontext.memorygeneration.annotators.syncer.DataSyncerModule
 import com.android.personalcontext.memorygeneration.annotators.syncer.MessageGrouperModule
 import com.android.personalcontext.model.service.OsiModelServiceModule
@@ -98,6 +99,7 @@ import javax.inject.Singleton
             MagicRecallRetrievalFlowModule::class,
             MemoryGenerationProducerModule::class,
             MessageGrouperModule::class,
+            MgPriorityClassifierModule::class,
             ModelProducerModule::class,
             OsiConfigModule::class,
             OsiModelServiceModule::class,
