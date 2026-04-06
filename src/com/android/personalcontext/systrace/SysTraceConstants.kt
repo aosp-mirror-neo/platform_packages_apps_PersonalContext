@@ -16,7 +16,7 @@
 
 package com.android.personalcontext.systrace
 
-// Next Cookie Id: 54
+// Next Cookie Id: 55
 object SysTraceConstants {
     // CUJ E2E handling
     const val EPHEMERAL_MEMORY_CAPTURE_RPC_HANDLING_LABEL = "ephemeral_memory_capture_rpc_handling"
@@ -156,4 +156,8 @@ object SysTraceConstants {
     // Federated Analytics/Learning related trace
     const val RECALL_CHAT_FA_WRITER_LABEL = "recall_chat_fa_writer"
     const val RECALL_CHAT_FA_WRITER_COOKIE = 51
+
+    // Context  Menu CUJ related trace
+    const val CONTEXT_MENU_REQUEST_HANDLING_LABEL = "context_menu_request_rpc_handling"
+    const val CONTEXT_MENU_REQUEST_HANDLING_COOKIE = 54
 }

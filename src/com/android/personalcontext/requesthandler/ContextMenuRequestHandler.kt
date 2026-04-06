@@ -16,6 +16,7 @@
 
 package com.android.personalcontext.requesthandler
 
+import android.os.Trace
 import android.util.Log
 import com.android.personalcontext.common.task.SessionEventKey
 import com.android.personalcontext.common.task.SessionType
@@ -29,6 +30,7 @@ import com.android.personalcontext.magicactions.actions.ActionData
 import com.android.personalcontext.model.proto.ActionClassificationProto.ActionClassificationRequest
 import com.android.personalcontext.model.proto.ActionParamExtractionProto.ActionParamExtractionRequest
 import com.android.personalcontext.model.proto.common.TextSelectionProto.TextSelection
+import com.android.personalcontext.systrace.SysTraceConstants
 import com.android.personalcontext.task.processor.magicactions.MagicActionsRequestInput
 import com.android.personalcontext.task.processor.magicactions.MagicActionsTaskRequest.MagicActionsTokenIntentTaskRequest
 import com.android.personalcontext.task.processor.magicactions.MagicActionsTaskRequest.MagicActionsTokenParamsTaskRequest
@@ -43,6 +45,10 @@ class ContextMenuRequestHandler @Inject internal constructor(private val taskMan
     suspend fun handleRequest(
         request: ContextMenuSuggestionRequest
     ): ContextMenuSuggestionResponse {
+        Trace.beginAsyncSection(
+            SysTraceConstants.CONTEXT_MENU_REQUEST_HANDLING_LABEL,
+            SysTraceConstants.CONTEXT_MENU_REQUEST_HANDLING_COOKIE,
+        )
 
         val contextMenuSessionView =
             taskManager.createSession(
@@ -114,6 +120,11 @@ class ContextMenuRequestHandler @Inject internal constructor(private val taskMan
             sessionResults.getTaskResponseOrNull<MagicActionsTaskResponse>(
                 CONTEXT_MENU_MAGIC_ACTIONS_TOKEN_PARAM_TASK_NAME
             )
+
+        Trace.endAsyncSection(
+            SysTraceConstants.CONTEXT_MENU_REQUEST_HANDLING_LABEL,
+            SysTraceConstants.CONTEXT_MENU_REQUEST_HANDLING_COOKIE,
+        )
 
         Log.d(
             TAG,
