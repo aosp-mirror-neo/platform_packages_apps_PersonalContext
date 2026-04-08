@@ -59,7 +59,7 @@ android {
                 srcDir("$androidTop/external/icing/proto")
             }
             manifest.srcFile("$projectDir/AndroidManifest.xml")
-            res.setSrcDirs(listOf("$projectDir/res", "$projectDir/src/**/res"))
+            res.setSrcDirs(listOf("$projectDir/res", "$projectDir/src/com/android/personalcontext/app/debug/res"))
         }
         named("debug") {
             manifest.srcFile(
