@@ -26,9 +26,11 @@ import javax.inject.Singleton
 @Singleton
 @Component(modules = [SharedComponentModule::class])
 interface DebugComponent : ApplicationComponent {
-    @Component.Factory
-    interface Factory {
-        fun create(@BindsInstance application: Application): DebugComponent
+    @Component.Builder
+    interface Builder {
+        @BindsInstance fun application(application: Application): Builder
+
+        fun build(): DebugComponent
     }
 
     fun inject(activity: DebugActivity)

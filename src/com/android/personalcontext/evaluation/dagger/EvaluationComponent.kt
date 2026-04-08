@@ -38,9 +38,11 @@ import javax.inject.Singleton
         ]
 )
 interface EvaluationComponent : ApplicationComponent {
-    @Component.Factory
-    interface Factory {
-        fun create(@BindsInstance application: Application): EvaluationComponent
+    @Component.Builder
+    interface Builder {
+        @BindsInstance fun application(application: Application): Builder
+
+        fun build(): EvaluationComponent
     }
 
     fun inject(receiver: EvaluationReceiver)

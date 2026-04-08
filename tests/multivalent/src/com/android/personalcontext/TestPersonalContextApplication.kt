@@ -20,15 +20,24 @@ import android.util.Log
 
 class TestPersonalContextApplication : PersonalContextApplication() {
 
-    override val applicationComponent: ApplicationComponent by lazy {
-        // TODO(b/491785886): We should use a test component
-        DaggerPersonalContextApplicationComponent.factory().create(this)
+    private var _applicationComponent: ApplicationComponent? = null
+
+    override val applicationComponent: ApplicationComponent
+        get() =
+            _applicationComponent
+                ?: error(
+                    "Dagger component not initialized. Call initDaggerComponent() in your test setUp()."
+                )
+
+    fun initDaggerComponent(component: ApplicationComponent) {
+        _applicationComponent = component
+        applicationComponent.inject(this)
     }
 
     override fun onCreate() {
-        // super.onCreate() // Don't call super.onCreate() directly as it kicks off work
-        applicationComponent.inject(this)
-        Log.i(TAG, "onCreate: SKIPPING automatic model download.")
+        // We DO NOT initialize the Dagger component here anymore.
+        // Tests must call initDaggerComponent(mutatedComponentBuilder().create(this)) in @Before
+        Log.i(TAG, "onCreate: SKIPPING automatic model download. Waiting for test to init Dagger.")
     }
 
     private companion object {

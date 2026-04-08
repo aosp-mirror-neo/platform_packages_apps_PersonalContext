@@ -41,6 +41,12 @@ android_robolectric_test {
         "mockito-kotlin2",
         "kotlin-test",
         "Robolectric_all-target",
+        "mutable-dagger-annotations",
+    ],
+    enable_ksp: true,
+    plugins: [
+        "dagger2-compiler",
+        "mutable-dagger-compiler",
     ],
     kotlincflags: [
         "-Xjvm-default=all",

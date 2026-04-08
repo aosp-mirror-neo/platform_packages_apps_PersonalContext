@@ -22,6 +22,6 @@ import com.android.personalcontext.PersonalContextApplication
 class EvaluationApplication : PersonalContextApplication() {
 
     override val applicationComponent: ApplicationComponent by lazy {
-        DaggerEvaluationComponent.factory().create(this)
+        DaggerEvaluationComponent.builder().application(this).build()
     }
 }

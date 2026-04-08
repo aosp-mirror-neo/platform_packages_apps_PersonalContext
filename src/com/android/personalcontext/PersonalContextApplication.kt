@@ -21,6 +21,7 @@ import android.util.Log
 import androidx.work.Configuration
 import com.android.personalcontext.app.receiver.InitializationReceiver
 import com.android.personalcontext.dagger.BackgroundExecutor
+import com.android.personalcontext.memorygeneration.annotators.AnnotatorAgent
 import com.android.personalcontext.model.service.ModelDownloadWorkerFactory
 import com.android.personalcontext.model.service.OsiModelService
 import com.android.personalcontext.shared.PreloadModelsRequestsProvider
@@ -47,6 +48,8 @@ interface ApplicationComponent {
     fun inject(service: AutofillUnderstanderServicePrototype)
 
     fun getWorkerFactory(): ModelDownloadWorkerFactory
+
+    fun annotatorAgent(): AnnotatorAgent
 }
 
 /** Implementation of the [Application] class for PersonalContext. */
@@ -58,7 +61,7 @@ open class PersonalContextApplication : Application(), Configuration.Provider {
     @Inject @BackgroundExecutor lateinit var backgroundScope: CoroutineScope
 
     open val applicationComponent: ApplicationComponent by lazy {
-        DaggerPersonalContextApplicationComponent.factory().create(this)
+        DaggerPersonalContextApplicationComponent.builder().application(this).build()
     }
 
     override fun onCreate() {

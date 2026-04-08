@@ -22,6 +22,6 @@ import com.android.personalcontext.PersonalContextApplication
 class DebugApplication : PersonalContextApplication() {
 
     override val applicationComponent: ApplicationComponent by lazy {
-        DaggerDebugComponent.factory().create(this)
+        DaggerDebugComponent.builder().application(this).build()
     }
 }

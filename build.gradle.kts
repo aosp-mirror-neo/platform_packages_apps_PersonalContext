@@ -120,8 +120,9 @@ dependencies {
     // dagger
     api(libs.dagger)
     api(libs.dagger.android)
-    kapt(libs.dagger.compiler)
-    kapt(libs.dagger.android.processor)
+    ksp(libs.dagger.compiler)
+    ksp(libs.dagger.android.processor)
+    ksp(project(":MutableDagger"))
     // room
     implementation(libs.androidx.room.common)
     implementation(libs.androidx.room.runtime)
@@ -156,6 +157,9 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.google.truth)
     testImplementation(libs.kotlin.test)
+    // MutableDagger for test dependency injection overrides
+    testImplementation(project(":MutableDagger"))
+    kspTest(project(":MutableDagger"))
 }
 
 // Allow references to dagger generated code

@@ -16,8 +16,13 @@
 
 package com.android.personalcontext.memorygeneration.annotators
 
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.android.personalcontext.PersonalContextApplicationComponent
+import com.android.personalcontext.TestPersonalContextApplication
 import com.android.personalcontext.common.task.SessionType
+import com.android.personalcontext.common.task.TaskManager
+import com.android.personalcontext.common.utils.TimeSource
 import com.android.personalcontext.common.uuidgenerator.UuidGenerator
 import com.android.personalcontext.config.memorygeneration.MemoryGenerationConfig
 import com.android.personalcontext.memorygeneration.annotators.syncer.DataSyncer
@@ -27,6 +32,8 @@ import com.android.personalcontext.storage.appsearch.documents.l0.Message
 import com.android.personalcontext.storage.l0data.ContactL0Data
 import com.android.personalcontext.storage.l0data.MessageL0Data
 import com.android.personalcontext.task.producer.memorygeneration.ContactConverterTest.Companion.CREATION_TIMESTAMP
+import com.android.tools.dagger.mutation.annotations.BindValue
+import com.android.tools.dagger.mutation.annotations.MutatedComponent
 import com.google.common.truth.Truth.assertThat
 import java.time.Duration
 import java.time.Instant
@@ -39,40 +46,38 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
 @RunWith(AndroidJUnit4::class)
+@MutatedComponent(target = PersonalContextApplicationComponent::class)
 class AnnotatorAgentImplTest {
-    private val mgPriorityClassifier: MgPriorityClassifier = mock()
-    private val taskManager: FakeTaskManager = FakeTaskManager()
-    private lateinit var timeSource: FakeTimeSource
-    private val dataSyncer: DataSyncer = mock()
-    private val mgConfigReader = MemoryGenerationConfig()
-    private val longIdGenerator: UuidGenerator<Long> = mock()
+    private lateinit var app: TestPersonalContextApplication
+
+    @BindValue val mgPriorityClassifier: MgPriorityClassifier = mock()
+    @BindValue val taskManager: TaskManager = FakeTaskManager()
+    @BindValue val timeSource: TimeSource = FakeTimeSource()
+    @BindValue val dataSyncer: DataSyncer = mock()
+    @BindValue val mgConfigReader: MemoryGenerationConfig = MemoryGenerationConfig()
+    @BindValue val longIdGenerator: UuidGenerator<Long> = mock()
 
     private lateinit var annotatorAgent: AnnotatorAgentImpl
 
     @Before
     fun setUp() {
-        timeSource = FakeTimeSource()
-        timeSource.setNow(Instant.ofEpochMilli(CREATION_TIMESTAMP))
-        annotatorAgent =
-            AnnotatorAgentImpl(
-                mgPriorityClassifier,
-                taskManager,
-                timeSource,
-                dataSyncer,
-                mgConfigReader,
-                longIdGenerator,
-            )
+        app = ApplicationProvider.getApplicationContext()
+        (timeSource as FakeTimeSource).setNow(Instant.ofEpochMilli(CREATION_TIMESTAMP))
+
+        app.initDaggerComponent(mutatedComponentBuilder().application(app).build())
+
+        annotatorAgent = app.applicationComponent.annotatorAgent() as AnnotatorAgentImpl
     }
 
     @Test
     fun runForAll_whenSyncReturnsNoData_doesNotRunMg() = runTest {
-        timeSource.setNow(Instant.ofEpochMilli(123L))
+        (timeSource as FakeTimeSource).setNow(Instant.ofEpochMilli(123L))
         whenever(dataSyncer.syncL0Data()).thenReturn(Pair(emptyList(), AnnotatorStats()))
         whenever(longIdGenerator.randomUUID()).thenReturn(12345L)
 
         annotatorAgent.runForAll(Duration.ofSeconds(10), AnnotatorTriggeringSource.WORKER)
 
-        assertThat(taskManager.checkTaskSubmittedIsEmpty()).isTrue()
+        assertThat((taskManager as FakeTaskManager).checkTaskSubmittedIsEmpty()).isTrue()
     }
 
     @Test
@@ -83,8 +88,12 @@ class AnnotatorAgentImplTest {
         val l0DocAndL1Metadata1 = L0DocAndL1Metadata(l0DataList = listOf(l0Data1))
         val l0DocAndL1Metadata2 = L0DocAndL1Metadata(l0DataList = listOf(l0Data2))
         val l0DocAndL1Metadata3 = L0DocAndL1Metadata(l0DataList = listOf(l0Data3))
-        timeSource.setNow(Instant.ofEpochMilli(123L))
-        taskManager.addSession(1L, SessionType.MEMORY_GENERATION_TEXT_MESSAGE, listOf())
+        (timeSource as FakeTimeSource).setNow(Instant.ofEpochMilli(123L))
+        (taskManager as FakeTaskManager).addSession(
+            1L,
+            SessionType.MEMORY_GENERATION_TEXT_MESSAGE,
+            listOf(),
+        )
         whenever(dataSyncer.syncL0Data())
             .thenReturn(
                 Pair(
@@ -108,8 +117,12 @@ class AnnotatorAgentImplTest {
         val l0DocAndL1Metadata1 = L0DocAndL1Metadata(l0DataList = listOf(l0Data1))
         val l0DocAndL1Metadata2 = L0DocAndL1Metadata(l0DataList = listOf(l0Data2))
         val l0DocAndL1Metadata3 = L0DocAndL1Metadata(l0DataList = listOf(l0Data3))
-        timeSource.setNow(Instant.ofEpochMilli(123L))
-        taskManager.addSession(1L, SessionType.MEMORY_GENERATION_TEXT_MESSAGE, listOf())
+        (timeSource as FakeTimeSource).setNow(Instant.ofEpochMilli(123L))
+        (taskManager as FakeTaskManager).addSession(
+            1L,
+            SessionType.MEMORY_GENERATION_TEXT_MESSAGE,
+            listOf(),
+        )
         whenever(dataSyncer.syncL0Data())
             .thenReturn(
                 Pair(
