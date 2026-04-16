@@ -29,9 +29,10 @@ import java.time.Duration
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.toKotlinDuration
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.time.withTimeout
+import kotlinx.coroutines.withTimeout
 
 @Singleton
 class AnnotatorAgentImpl
@@ -67,7 +68,7 @@ internal constructor(
         Log.i(TAG, String.format("Annotator flow triggered by Observer: ttl=%ss", ttl.toSeconds()))
 
         runCatching {
-            withTimeout(ttl) {
+            withTimeout(ttl.toKotlinDuration()) {
                 if (mgConfigReader.enableObserverTrigger) {
                     val (_, statsFromSyncer) = dataSyncer.syncL0Data()
                     val annotatorStats =
@@ -111,7 +112,7 @@ internal constructor(
         var annotatorStats: AnnotatorStats? = null
         // Count the processed MG tasks before finished or timeout.
         runCatching {
-            withTimeout(ttl) {
+            withTimeout(ttl.toKotlinDuration()) {
                 Log.i(TAG, String.format("Starting annotateForAll."))
                 val (l0DocAndL1MetadataList, statsFromSyncer) = dataSyncer.syncL0Data(dataSources)
                 annotatorStats = statsFromSyncer.copy(triggeringSource = source)
