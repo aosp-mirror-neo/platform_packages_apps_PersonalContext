@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 package {
-    default_team: "trendy_team_communal",
+    default_team: "trendy_team_personal_context",
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
