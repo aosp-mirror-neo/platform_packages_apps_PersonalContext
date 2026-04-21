@@ -53,10 +53,10 @@ java_defaults {
 java_library_static {
     name: "PersonalContextProtoLib",
     sdk_version: "system_current",
-    srcs: ["src/com/android/personalcontext/**/*.proto"],
+    srcs: ["src-proto/**/*.proto"],
     proto: {
         type: "lite",
-        local_include_dirs: ["src/com/android/personalcontext"],
+        local_include_dirs: ["src-proto"],
     },
 }
 
@@ -72,26 +72,6 @@ android_library {
     srcs: [
         "src/**/*.java",
         "src/**/*.kt",
-    ],
-
-    exclude_srcs: [
-        "src/com/android/personalcontext/app/debug/**/*.java",
-        "src/com/android/personalcontext/app/debug/**/*.kt",
-        "src/com/android/personalcontext/aicore/**/*.java",
-        "src/com/android/personalcontext/aicore/**/*.kt",
-        // only ".../evaluation/common/..." should be included
-        "src/com/android/personalcontext/evaluation/dagger/**/*.java",
-        "src/com/android/personalcontext/evaluation/dagger/**/*.kt",
-        "src/com/android/personalcontext/evaluation/database/**/*.java",
-        "src/com/android/personalcontext/evaluation/database/**/*.kt",
-        "src/com/android/personalcontext/evaluation/impl/**/*.java",
-        "src/com/android/personalcontext/evaluation/impl/**/*.kt",
-        "src/com/android/personalcontext/evaluation/proto/**/*.java",
-        "src/com/android/personalcontext/evaluation/proto/**/*.kt",
-        "src/com/android/personalcontext/safeparcel/**/*.java",
-        "src/com/android/personalcontext/safeparcel/**/*.kt",
-        "safeparcel-processor/**/*.java",
-        "safeparcel-processor/**/*.kt",
     ],
 
     static_libs: [
@@ -136,12 +116,12 @@ java_library {
     name: "aicore-lib",
     sdk_version: "system_current",
     srcs: [
-        "src/com/android/personalcontext/aicore/**/*.java",
-        "src/com/android/personalcontext/aicore/**/*.kt",
-        "src/com/android/personalcontext/common/utils/TimeSource.kt",
-        "src/com/android/personalcontext/dagger/**/*.kt",
-        "src/com/android/personalcontext/safeparcel/**/*.java",
-        "src/com/android/personalcontext/safeparcel/**/*.kt",
+        "src-aicore/**/*.java",
+        "src-aicore/**/*.kt",
+        "src-shared/**/*.java",
+        "src-shared/**/*.kt",
+        "src-safeparcel/**/*.java",
+        "src-safeparcel/**/*.kt",
     ],
     static_libs: [
         "androidx.annotation_annotation",
@@ -191,15 +171,14 @@ android_app {
     defaults: ["PersonalContext_defaults"],
     overrides: ["PersonalContext"],
 
-    manifest: "src/com/android/personalcontext/app/debug/AndroidManifest.xml",
-    additional_manifests: ["AndroidManifest.xml"],
+    manifest: "src-debug/AndroidManifest.xml",
 
     srcs: [
-        "src/com/android/personalcontext/app/debug/**/*.java",
-        "src/com/android/personalcontext/app/debug/**/*.kt",
+        "src-debug/**/*.java",
+        "src-debug/**/*.kt",
     ],
 
-    resource_dirs: ["src/com/android/personalcontext/app/debug/res"],
+    resource_dirs: ["src-debug/com/android/personalcontext/app/debug/res"],
 
     asset_dirs: ["src/main/assets"],
 
@@ -228,16 +207,15 @@ android_app {
     name: "PersonalContextDebugPcc",
     defaults: ["PersonalContext_defaults"],
     overrides: ["PersonalContext"],
-    manifest: "src/com/android/personalcontext/app/debug/AndroidManifest.xml",
-    additional_manifests: ["AndroidManifest.xml"],
+    manifest: "src-debug/AndroidManifest.xml",
     srcs: [
-        "src/com/android/personalcontext/app/debug/**/*.java",
-        "src/com/android/personalcontext/app/debug/**/*.kt",
+        "src-debug/**/*.java",
+        "src-debug/**/*.kt",
     ],
     asset_dirs: ["src/main/assets"],
     resource_dirs: [
         "overlay/res",
-        "src/com/android/personalcontext/app/debug/res",
+        "src-debug/com/android/personalcontext/app/debug/res",
     ],
     static_libs: [
         "PersonalContextLib",
@@ -265,14 +243,13 @@ android_app {
     defaults: ["PersonalContext_defaults"],
     overrides: ["PersonalContext"],
 
-    manifest: "src/com/android/personalcontext/evaluation/AndroidManifest.xml",
-    additional_manifests: ["AndroidManifest.xml"],
+    manifest: "src-eval/AndroidManifest.xml",
 
     srcs: [
-        "src/com/android/personalcontext/evaluation/**/*.java",
-        "src/com/android/personalcontext/evaluation/**/*.kt",
-        "src/com/android/personalcontext/app/debug/appsearchloader/**/*.java",
-        "src/com/android/personalcontext/app/debug/appsearchloader/**/*.kt",
+        "src-eval/**/*.java",
+        "src-eval/**/*.kt",
+        "src-debug/com/android/personalcontext/app/debug/appsearchloader/**/*.java",
+        "src-debug/com/android/personalcontext/app/debug/appsearchloader/**/*.kt",
     ],
 
     static_libs: [

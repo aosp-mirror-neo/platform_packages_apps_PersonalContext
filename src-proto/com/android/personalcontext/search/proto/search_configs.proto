@@ -1,0 +1,110 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+syntax = "proto3";
+
+package com.android.personalcontext.search.proto;
+
+import "com/android/personalcontext/shared/proto/entity_category.proto";
+import "com/android/personalcontext/shared/proto/intent_data_type.proto";
+
+option java_package = "com.android.personalcontext.search.proto";
+option java_outer_classname = "SearchConfigsProto";
+
+// The query spec for semantic search.
+message SemanticSearchConfig {
+  // The weight of text match score in the final ranking score.
+  double text_match_score_weight = 1;
+  // The embedding threshold.
+  double embedding_threshold = 2;
+  // The factor to calculate embedding dynamic threshold:
+  // |max(embeddingMatchScore) * factor| will be the threshold.
+  double embedding_dynamic_threshold_factor = 3;
+  // The threshold for keywords hit rate filtering. If the hit rate is below
+  // this threshold, the memory will be filtered out.
+  double keyword_hit_rate_threshold = 5;
+  // The factor to calculate entity embedding dynamic threshold:
+  // |max(embeddingMatchScore) * factor| will be the threshold.
+  double entity_embedding_dynamic_threshold_factor = 6;
+  // The cut off threshold for entity and group embedding. Keep only the
+  // entities whose sum of (entity score, group score) is grater than this.
+  double entity_cut_off_threshold = 7;
+  // Flag guard entity category filter.
+  bool should_use_entity_category_filter = 8;
+  // The max number of memories for reranking.
+  int32 max_rerank_number = 9;
+  // Flag guard to expand only keywords for keyword filtering.
+  bool should_expand_only_keywords = 10;
+  bool should_use_original_keyword_phrases = 11;
+  // The weight of group score in the aggregated score calculation.
+  double group_score_weight = 12;
+  // The weight of entity score in the aggregated score calculation.
+  double entity_score_weight = 13;
+  // Flag guard using proper nouns for keyword hit rate filter.
+  bool should_use_proper_nouns_for_keyword_hit_rate_filter = 14;
+  // The max number of memories to retrieve.
+  int32 max_memory_count = 15;
+
+  reserved 4;
+}
+
+message SemanticSearchConfigPerLocale {
+  // The locale of the semantic search config. Now only support language code,
+  // e.g. "en".
+  string locale = 1;
+  // The semantic search config for this locale.
+  SemanticSearchConfig semantic_search_config = 2;
+}
+
+message SemanticSearchConfigs {
+  // The semantic search configs for OSI.
+  repeated SemanticSearchConfigPerLocale semantic_search_config_per_locale = 1;
+  // The config to control the recency decay factor in the ranking score.
+  RecencyFactorConfig recency_factor_config = 2;
+}
+
+message TimeDecayRule {
+  com.android.personalcontext.shared.proto.MemoryEntityCategory
+      .EntityCategory entity_category = 1;
+  com.android.personalcontext.shared.proto.IntentDataTypeMessage
+      .IntentDataType intent_data_type = 2;
+}
+
+// The config to control the recency decay factor in the ranking score. The
+// decay function is: (decayConstant - 1 + exp ^ (- decayRate * diffInDays)) /
+// decayConstant. If decayRate is 0, no op.
+message RecencyFactorConfig {
+  // Decay constant used in reranking based on recency.
+  double recency_decay_constant = 1;
+  // Exponential decay rate used in reranking based on recency.
+  // Please set its value to >= 0. No op if set to 0.
+  double recency_decay_rate = 2;
+  // Exponential decay rate used in reranking based on recency for past events.
+  // Please set its value to >= 0. No op if set to 0.
+  double recency_past_decay_rate = 3;
+  // Exponential decay rate used in reranking based on recency for future
+  // events. Please set its value to >= 0. No op if set to 0.
+  double recency_future_decay_rate = 4;
+  // Flag guard decay changes.
+  bool should_use_two_phase_decay_rate = 5;
+  // The updated rules for time decay. If its set, time decay will be triggered
+  // only for these rules. If not set, time decay will be triggered for default
+  // rules.
+  repeated TimeDecayRule updated_time_decay_rules = 6;
+}
+
+message RetrievalFlowConfig {
+  bool use_magic_recall_v2_retrieval_flow = 1;
+}

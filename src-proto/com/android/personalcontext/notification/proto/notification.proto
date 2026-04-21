@@ -1,0 +1,93 @@
+/*
+ * Copyright (C) 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+syntax = "proto3";
+
+package com.android.personalcontext.notification.proto;
+
+import "com/android/personalcontext/shared/proto/chat_data.proto";
+
+option java_package = "com.android.personalcontext.notification.proto";
+option java_multiple_files = true;
+
+/** Request & Response for notification relevant rpc. */
+message NotificationSuggestionRequest {
+  oneof request_data {
+    ChatNotificationMessages chat_notification_messages = 100;
+  }
+}
+
+// Next ID: 10
+message ChatNotificationMessages {
+  reserved 1;
+
+  repeated com.android.personalcontext.shared.proto.ChatMessage
+      chat_messages = 2; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  // Usually, extra text is the latest message content, or summary, when there
+  // is a network delay, its content could be "Checking for new messages..."
+  string extra_text = 3; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  // The title of the notification, usually it's the sender name.
+  string extra_title = 4; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  string extra_title_big = 5; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  string sbn_key = 6; // [(datapol.semantic_type) = ST_NOT_REQUIRED]
+
+  string package_name = 7; // [(datapol.semantic_type) = ST_SOFTWARE_ID]
+
+  string big_text = 8; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  int64 post_time_ms = 9; // [(datapol.semantic_type) = ST_NOT_REQUIRED]
+}
+
+// Next ID: 4
+message NotificationSuggestionResponse {
+  reserved 3;
+  repeated NotificationMagicRecallSuggestionsResponse magic_recall_response = 1;
+  repeated NotificationMagicActionSuggestionsResponse magic_action_response = 2;
+}
+
+// TODO: Rename this proto to MagicRecallSuggestion when it can be
+// shared by both notification and ambient cue.
+// Next ID: 5
+message NotificationMagicRecallSuggestionsResponse {
+  reserved 4;
+  string suggested_text = 1; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  string content_description = 2; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  string attribution_text = 3; // [(datapol.semantic_type) = ST_USER_CONTENT]
+}
+
+// TODO: Rename this proto to MagicActionSuggestion when it can be
+// shared by both notification and ambient cue.
+// This message reflects the data structure of android.app.RemoteAction, which
+// is used to render the magic action suggestion.
+message NotificationMagicActionSuggestionsResponse {
+  reserved 2, 4, 5, 6;
+
+  // Title of the RemoteAction.
+  string title = 1; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  // Content description of the RemoteAction.
+  string content_description = 3; // [(datapol.semantic_type) = ST_USER_CONTENT]
+
+  // True if the action is a one-tap action when the action is clearly
+  // presented, its outcome is obvious. (e.g., long-press not necessary to get
+  // the explanation of the action)
+  bool enable_one_tap = 7; // [(datapol.semantic_type) = ST_NOT_REQUIRED]
+}
