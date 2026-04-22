@@ -20,7 +20,7 @@ import android.provider.DeviceConfig
 import android.service.personalcontext.hint.AutofillInlineRequestHint
 import android.service.personalcontext.hint.ContentCaptureConversationHint
 import android.service.personalcontext.hint.HintFilter
-import android.service.personalcontext.hint.HintFilter.FILTER_TYPE_REQUIRED
+import android.service.personalcontext.hint.HintFilter.FILTER_TYPE_ALLOWED
 import android.service.personalcontext.hint.PublishedContextHint
 import android.service.personalcontext.hint.UserInputHint
 import android.service.personalcontext.insight.ContextInsight
@@ -57,13 +57,13 @@ class AutofillUnderstanderService : ContextUnderstanderService() {
         ) {
             Log.i(TAG, "AutofillUnderstanderService disabled by DeviceConfig")
             return HintFilter.Builder()
-                .addHintType(UserInputHint::class.java, FILTER_TYPE_REQUIRED)
+                .addHintType(UserInputHint::class.java, FILTER_TYPE_ALLOWED)
                 .build()
         }
 
         return HintFilter.Builder()
-            .addHintType(AutofillInlineRequestHint::class.java, FILTER_TYPE_REQUIRED)
-            .addHintType(ContentCaptureConversationHint::class.java, FILTER_TYPE_REQUIRED)
+            .addHintType(AutofillInlineRequestHint::class.java, FILTER_TYPE_ALLOWED)
+            .addHintType(ContentCaptureConversationHint::class.java, FILTER_TYPE_ALLOWED)
             .build()
     }
 
