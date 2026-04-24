@@ -127,8 +127,7 @@ android_library {
     ],
 
     kotlincflags: ["-Xjvm-default=all"],
-    enable_ksp: true,
-    annotation_processor_flags: ["appfunctions\\:aggregateAppFunctions=true"],
+    annotation_processor_flags: ["appfunctions.aggregateAppFunctions=true"],
     optional_uses_libs: ["com.android.extensions.appfunctions"],
 }
 
