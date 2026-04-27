@@ -23,7 +23,7 @@ import com.android.personalcontext.autofill.proto.AutofillCandidateResponse
 import com.android.personalcontext.autofill.proto.ContentSelector
 import com.android.personalcontext.notification.proto.ChatNotificationMessages
 import com.android.personalcontext.notification.proto.NotificationSuggestionRequest
-import com.android.personalcontext.requesthandler.AutofillRequestHandler
+import com.android.personalcontext.requesthandler.AutofillRequestHandlerPrototype
 import com.android.personalcontext.requesthandler.ChatMagicActionsRequestHandler
 import com.android.personalcontext.requesthandler.ChatMagicRecallRequestHandler
 import com.android.personalcontext.requesthandler.NotificationRequestHandler
@@ -46,7 +46,7 @@ constructor(
     private val magicRecallHandler: ChatMagicRecallRequestHandler,
     private val magicActionHandler: ChatMagicActionsRequestHandler,
     private val notificationHandler: NotificationRequestHandler,
-    private val autofillHandler: AutofillRequestHandler,
+    private val autofillHandler: AutofillRequestHandlerPrototype,
 ) : ViewModel() {
 
     private val _chatMRResult = MutableStateFlow<ChatMagicRecallTaskResponse?>(null)

@@ -18,7 +18,7 @@ package com.android.personalcontext.requesthandler
 
 import android.content.Context
 import android.util.Log
-import com.android.personalcontext.autofill.candidates.CandidateProvider
+import com.android.personalcontext.autofill.candidates.CandidateProviderPrototype
 import com.android.personalcontext.autofill.proto.AutofillCandidateRequest
 import com.android.personalcontext.autofill.proto.AutofillCandidateResponse
 import com.android.personalcontext.autofill.proto.AutofillConfig
@@ -27,10 +27,10 @@ import com.android.personalcontext.common.utils.TimeSource
 import com.android.personalcontext.dagger.ApplicationContext
 import javax.inject.Inject
 
-class AutofillRequestHandler
+class AutofillRequestHandlerPrototype
 @Inject
 internal constructor(
-    private val candidateProviders: Set<@JvmSuppressWildcards CandidateProvider>,
+    private val candidateProviders: Set<@JvmSuppressWildcards CandidateProviderPrototype>,
     @ApplicationContext private val appContext: Context,
     private val timeSource: TimeSource,
 ) {
@@ -83,7 +83,7 @@ internal constructor(
         Log.i(
             TAG,
             """
-                |AutofillRequestHandler Done [${osiHandlingEndTime - osiHandlingStartTime} ms]. Picked candidate provider
+                |AutofillRequestHandlerPrototype Done [${osiHandlingEndTime - osiHandlingStartTime} ms]. Picked candidate provider
                 | for ${firstEligibleProvider.handledConfigType}, which recommends ${result.size} candidates with intent classification result: $intentResult"""
                 .trimMargin(),
         )
@@ -123,6 +123,6 @@ internal constructor(
     }
 
     private companion object {
-        const val TAG = "AutofillRequestHandler"
+        const val TAG = "AutofillRequestHandlerPrototype"
     }
 }

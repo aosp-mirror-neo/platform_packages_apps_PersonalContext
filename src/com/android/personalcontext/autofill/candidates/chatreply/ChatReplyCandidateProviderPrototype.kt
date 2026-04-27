@@ -18,7 +18,7 @@ package com.android.personalcontext.autofill.candidates.chatreply
 
 import android.content.Context
 import android.util.Log
-import com.android.personalcontext.autofill.candidates.CandidateProvider
+import com.android.personalcontext.autofill.candidates.CandidateProviderPrototype
 import com.android.personalcontext.autofill.candidates.CandidatesResult
 import com.android.personalcontext.autofill.candidates.RecallSessionDetails
 import com.android.personalcontext.autofill.common.CandidateUtils
@@ -45,14 +45,14 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
-class ChatReplyCandidateProvider
+class ChatReplyCandidateProviderPrototype
 @Inject
 internal constructor(
     private val taskManager: TaskManager,
     private val timeSource: TimeSource,
     private val mrConfig: MagicRecallConfig,
     @ApplicationContext private val context: Context,
-) : CandidateProvider {
+) : CandidateProviderPrototype {
     override val handledConfigType: CandidateProviderConfig.ConfigCase =
         CandidateProviderConfig.ConfigCase.CHAT_REPLY_CANDIDATE_PROVIDER_CONFIG
 
@@ -192,7 +192,7 @@ internal constructor(
         }
 
     private companion object {
-        const val TAG = "ChatReplyCandidateProvider"
+        const val TAG = "ChatReplyCandidateProviderPrototype"
         val CHAT_INTENT_CLASSIFICATION_TASK_COMPLETE_EVENT_KEY:
             SessionEventKey.SessionTaskCompleteEventKey =
             SessionEventKey.SessionTaskCompleteEventKey(

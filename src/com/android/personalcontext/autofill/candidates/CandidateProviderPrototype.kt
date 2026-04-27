@@ -25,7 +25,7 @@ import com.android.personalcontext.autofill.proto.IntentClassifierResult
 import com.android.personalcontext.task.processor.magicrecall.RecallTaskDetails
 
 /** Provides the potential candidates to support some scenarios of the autofill suggest. */
-interface CandidateProvider {
+interface CandidateProviderPrototype {
     // The type of the CandidateProviderConfig that this candidate provider handles.
     val handledConfigType: CandidateProviderConfig.ConfigCase
 

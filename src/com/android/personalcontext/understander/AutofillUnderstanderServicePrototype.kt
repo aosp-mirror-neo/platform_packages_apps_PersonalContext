@@ -38,7 +38,7 @@ import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_AUTOFILL
 import com.android.personalcontext.common.utils.Constants.DEVICE_CONFIG_NAMESPACE
 import com.android.personalcontext.dagger.ApplicationContext
 import com.android.personalcontext.dagger.BackgroundExecutor
-import com.android.personalcontext.requesthandler.AutofillRequestHandler
+import com.android.personalcontext.requesthandler.AutofillRequestHandlerPrototype
 import com.android.personalcontext.shared.proto.ConversationInfo
 import com.android.personalcontext.shared.proto.ConversationSnapshot
 import com.android.personalcontext.understander.helper.ChatMessageConverter
@@ -49,7 +49,7 @@ import kotlinx.coroutines.runBlocking
 // TODO(b/484051196): remove once AutofillUnderstanderService is implemented
 class AutofillUnderstanderServicePrototype : ContextUnderstanderService() {
 
-    @Inject lateinit var autofillRequestHandler: AutofillRequestHandler
+    @Inject lateinit var autofillRequestHandler: AutofillRequestHandlerPrototype
     @Inject @BackgroundExecutor lateinit var bgExecutor: Executor
     @Inject @ApplicationContext lateinit var context: Context
 

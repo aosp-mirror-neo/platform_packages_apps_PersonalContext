@@ -16,18 +16,18 @@
 
 package com.android.personalcontext.autofill.candidates.chatreply
 
-import com.android.personalcontext.autofill.candidates.CandidateProvider
+import com.android.personalcontext.autofill.candidates.CandidateProviderPrototype
 import dagger.Binds
 import dagger.Module
 import dagger.multibindings.IntoSet
 
-/** Provides the [ChatReplyCandidateProvider] implementation. */
+/** Provides the [ChatReplyCandidateProviderPrototype] implementation. */
 @Module
 interface ChatReplyCandidateProviderModule {
 
     @Binds
     @IntoSet
     fun bindCandidateProvider(
-        chatReplyCandidateProvider: ChatReplyCandidateProvider
-    ): CandidateProvider
+        chatReplyCandidateProvider: ChatReplyCandidateProviderPrototype
+    ): CandidateProviderPrototype
 }
