@@ -1,0 +1,112 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+syntax = "proto3";
+
+package com.android.personalcontext.shared.proto;
+
+import "com/android/personalcontext/shared/proto/entity_category.proto";
+import "com/android/personalcontext/shared/proto/intent_data_type.proto";
+
+option java_package = "com.android.personalcontext.shared.proto";
+option java_outer_classname = "ActionExtractionDataProto";
+
+message ActionExtractionData {
+  oneof data {
+    ActionType action_type = 1; // [(datapol.semantic_type) = ST_NOT_REQUIRED];
+    ActionParameter action_parameter = 2; // [(datapol.semantic_type) = ST_NOT_REQUIRED];
+  }
+}
+
+// Next ID: 6
+message ActionParameter {
+  ParameterName parameter_name = 1;
+  ParameterValue parameter_value = 2;
+  repeated IntentType intent_type = 3 [deprecated = true];
+  repeated com.android.personalcontext.shared.proto.IntentDataTypeMessage
+      .IntentDataType intent_data_type = 4;
+  repeated com.android.personalcontext.shared.proto.MemoryEntityCategory.EntityCategory
+      entity_category = 5;
+
+  message ParameterValue {
+    oneof parameter_value {
+      PlainValue plain_value = 1; // [(datapol.semantic_type) = ST_NOT_REQUIRED];
+      QueryBasedValue query_based_value = 2;
+    }
+
+    message PlainValue {
+      string value = 1; // [(datapol.semantic_type) = ST_NOT_REQUIRED];
+    }
+    message QueryBasedValue {
+      // format of this value_template is: "prefix %s suffix"
+      string value_template = 1;
+
+      // Current assumption is there will only be 1 query per parameter
+      // value, making this a repeated field to be future compatible if
+      // multiple queries in one parameter needs to be supported.
+      repeated string query_to_resolve = 2; // [(datapol.semantic_type) = ST_NOT_REQUIRED];
+    }
+  }
+
+  // TODO(xlxtong): Move to shared place for both model and ma cuj to reuse
+  enum ParameterName {
+    PARAMETER_NAME_UNKNOWN = 0;
+    PARAMETER_NAME_PERSON = 1;
+    PARAMETER_NAME_LOCATION = 2;
+    PARAMETER_NAME_START = 3;
+    PARAMETER_NAME_END = 4;
+    PARAMETER_NAME_TITLE = 5;
+    PARAMETER_NAME_AMOUNT = 6;
+    PARAMETER_NAME_PAYEE = 7;
+    PARAMETER_NAME_PHONE = 8;
+    PARAMETER_NAME_QUERY = 9;
+    PARAMETER_NAME_METHOD = 10;
+    PARAMETER_NAME_PHOTO = 11;
+    PARAMETER_NAME_APPLICATION = 12;
+    PARAMETER_NAME_ACCOUNT = 13;
+    PARAMETER_NAME_EMAIL = 14;
+    PARAMETER_NAME_RECOMMEND = 15;
+    PARAMETER_NAME_URL = 16;
+    PARAMETER_NAME_SEARCH = 17;
+    PARAMETER_NAME_APP = 18;
+    PARAMETER_NAME_FROM = 19;
+    PARAMETER_NAME_TO = 20;
+    PARAMETER_NAME_ITEM = 21;
+    PARAMETER_NAME_STORE = 22;
+  }
+
+  // TODO(xlxtong): Move to shared place for both model and ma cuj to reuse
+  enum IntentType {
+    INTENT_TYPE_UNKNOWN = 0;
+    INTENT_TYPE_NONE = 1;  // IntentType is optional in action parameter.
+    INTENT_TYPE_BUSINESS_OR_LOCATION = 2;
+    INTENT_TYPE_BUSINESS_HOURS = 3;
+    INTENT_TYPE_START_DATETIME = 4;
+    INTENT_TYPE_END_DATETIME = 5;
+    INTENT_TYPE_PRICE = 6;
+    INTENT_TYPE_PERSON_NAME = 7;
+    INTENT_TYPE_ACCOUNT_ID = 8;
+    INTENT_TYPE_LOCATION = 9;
+  }
+}
+
+message ActionType {
+  repeated ActionTypeCategory action_type_category = 1;
+
+  // To be expanded, not used in the V3 release.
+  enum ActionTypeCategory {
+    ACTION_TYPE_CATEGORY_UNKNOWN = 0;
+  }
+}

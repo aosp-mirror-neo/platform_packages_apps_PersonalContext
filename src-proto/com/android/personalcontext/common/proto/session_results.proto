@@ -1,0 +1,314 @@
+/*
+ * Copyright (C) 2025 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+syntax = "proto3";
+
+package com.android.personalcontext.common.proto;
+
+//import "java/com/google/android/apps/miphone/astrea/delegatedui/api/integration/templates/template_integration.proto";
+import "com/android/personalcontext/common/cache/proto/cache_converter_type.proto";
+import "com/android/personalcontext/common/proto/data_source.proto";
+import "com/android/personalcontext/common/task/proto/session_results_tag.proto";
+import "com/android/personalcontext/common/task/proto/session_status.proto";
+import "com/android/personalcontext/shared/proto/psi_attribution.proto";
+import "com/android/personalcontext/storage/proto/user_interaction.proto";
+import "com/android/personalcontext/model/proto/action_param_extraction.proto";
+import "com/android/personalcontext/model/proto/intent_keyword_extraction.proto";
+import "com/android/personalcontext/model/proto/intent_query_generation.proto";
+import "com/android/personalcontext/shared/proto/recall_suggestion_metadata.proto";
+
+option java_package = "com.android.personalcontext.common.proto";
+option java_outer_classname = "SessionResultsProto";
+
+message SessionResults {
+  repeated SessionEvent session_events = 1;
+}
+
+message SessionEvent {
+  string task_name = 1;
+  SessionData session_data = 2;
+  .com.android.personalcontext.common.cache.proto.CacheConverterType
+      converter_type = 3;
+  .com.android.personalcontext.common.task.proto.SessionStatus
+      session_status = 4;
+  .com.android.personalcontext.common.task.proto.SessionResultsTag
+      session_results_tag = 5;
+}
+
+message DelegatedUiTemplateDataReadyEventCache {
+//  com.google.android.apps.miphone.astrea.delegatedui.api.integration.templates
+//      .DelegatedUiTemplateType template_type = 1;
+//  com.google.android.apps.miphone.astrea.delegatedui.api.integration.templates
+//      .DelegatedUiTemplateData template_data = 2;
+  bool has_additional_data = 3 [deprecated = true];
+  repeated MemoryDocumentInfo memory_document_infos = 4;
+  string source_l1_data_id = 5;
+  repeated com.android.personalcontext.storage.proto.CandidateData
+      candidate_data = 6;
+}
+
+message MemoryDocumentInfo {
+  string document_id = 1;
+  string model_version = 2;
+}
+
+// Deprecated.
+//message DelegatedUiAdditionalDataReadyEventCache {
+//  com.google.android.apps.miphone.astrea.delegatedui.api.integration.templates
+//      .DelegatedUiAdditionalData additional_data = 1;
+//}
+
+message IntentQueryGenerationTaskEventCache {
+  com.android.personalcontext.model.proto.IntentQueryGenerationResponse
+      query_generation_response = 1;
+  repeated string chat_messages = 2;
+}
+
+message ChatMagicRecallTaskResponseCache {
+  repeated SuggestionContent suggestion_contents = 1;
+  RecallTaskDetails recall_task_details = 2;
+}
+
+message SearchSuggestTaskResponseCache {
+  repeated SuggestionContent suggestion_contents = 1;
+  RecallTaskDetails recall_task_details = 2;
+}
+
+message BeaconRetrievalTaskEventCache {
+  string business_name = 1;
+  string country_code = 2;
+  string phone_number = 3;
+  int64 retrieval_producer_node_duration_ms = 4;
+}
+
+message SuggestionContent {
+  string text = 1;
+  string attribution = 2;
+  string content_description = 3;
+  com.android.personalcontext.shared.proto.PsiAttributionDialogData
+      psi_attribution_dialog_data = 4;
+  //[(datapol.semantic_type) = ST_USER_CONTENT];
+
+  com.android.personalcontext.shared.proto.SuggestionType
+      suggestion_type = 5;
+  SuggestionMetadata suggestion_metadata = 6;
+}
+
+message SuggestionMetadata {
+  reserved 1;
+  reserved "source_data";
+
+  bool contains_pii = 2;
+  repeated com.android.personalcontext.storage.proto.SourceData
+      candidate_source_data = 3;
+  string source_memory_id = 4;
+  // The expiration time of the ephemeral memory in milliseconds. If the source
+  // memory is not ephemeral, the value will not be set.
+  int64 source_memory_expired_time_millis = 5;
+}
+
+message RecallTaskDetails {
+  int32 error_code_enum_number = 1;
+  int32 suggestions_from_long_term_memory = 2;
+  int32 suggestions_from_ephemeral_user_input = 3;
+  int32 suggestions_from_ephemeral_screen_content = 4;
+  int32 suggestions_from_memory_search = 5;
+  int32 suggestions_from_mini_rg = 6;
+  int32 mini_rg_producer_error_code_number = 7;
+  int32 suggestions_from_post_filtering = 8;
+  int32 post_filtering_producer_error_code_number = 9;
+}
+
+message RecallPostProcessingTaskEventCache {
+  repeated string result_texts = 1;
+}
+
+message MemoryRetrievalTaskEventCache {
+  EmbeddingData query_embedding = 1;
+}
+
+message EmbeddingData {
+  string model_name = 1;
+  repeated float embedding = 2;
+}
+
+message MemoryRetrievalResultTaskEventCache {
+  repeated MemorySearchResult memory_search_result = 1;
+  AdditionalResult additional_result = 2;
+  int64 query_time_ms = 3;
+}
+
+message AdditionalResult {
+  repeated MemoryWrapperData memory_wrapper_data = 1;
+}
+
+message MemorySearchResult {
+  string result_text = 1;
+  AttributionInfo attribution_info = 2;
+  MemoryWrapperResultData memory_wrapper_result_data = 3;
+  EphemeralEntity ephemeral_entity = 4;
+}
+
+message EphemeralEntity {
+  string text = 1;
+  repeated int32 types = 2;
+  ContextInfo context_info = 3;
+  int64 last_updated_time_millis = 4;
+  double relevance_score = 5;
+  bool contains_pii = 6;
+  string document_id = 7;
+  int64 expiration_time_millis = 8;
+}
+
+message ContextInfo {
+  // Identify the source app name of the input field.
+  string app_name = 1;// [(datapol.semantic_type) = ST_SOFTWARE_ID];
+
+  // Identify the activity type of the input field.
+  string app_activity = 2;
+}
+
+message MemoryWrapperResultData {
+  EntityResultData entity_result = 1;
+  MemoryResultData memory_result = 2;
+  MemoryWrapperData memory_wrapper_data = 3;
+  SourceL0Data source_l0_data = 4;
+  double score = 5;
+}
+
+message SourceL0Data {
+  // TODO: Add the L0 data fields.
+}
+
+message MemoryWrapperData {
+  MemoryData memory_data = 1;
+  repeated MemoryEntityData memory_entity_data = 2;
+}
+
+message EntityResultData {
+  MemoryEntityData memory_entity_data = 1;
+  double score = 2;
+  double text_match_score = 3;
+  double embedding_match_score = 4;
+}
+
+message MemoryEntityData {
+  string id = 1;
+  string parent_memory_id = 2;
+  string entity_type = 3;
+  string entity_text = 4;
+  string entity_description = 5;
+  string entity_tag = 6;
+  string source_data_type = 7;
+  int64 entity_time_ms = 8;
+}
+
+message AttributionInfo {
+  string attribution_text = 1;
+  int32 source_app = 2;
+  string deeplink_info = 3;
+  com.android.personalcontext.common.proto.DataSource data_source = 4;
+}
+
+message MemoryResultData {
+  MemoryData memory_data = 1;
+  double score = 2;
+  double text_match_score = 3;
+  double embedding_match_score = 4;
+}
+
+message MemoryData {
+  string id = 1;
+  string source_data_type = 2;
+  string source_namespace = 3;
+  string title = 4;
+  string summary = 5;
+  repeated string source_data_ids = 6;
+  int64 memory_time_ms = 7;
+  repeated string entity_ids = 8;
+  string model_version = 9;
+  repeated MemoryChunk chunks = 10;
+  SourceContentData source_content = 11;
+  repeated EmbeddingData content_embeddings = 12;
+}
+
+message SourceContentData {
+  EmailContentData email_content = 1;
+  CalendarContentData calendar_content = 2;
+}
+
+message EmailContentData {
+  string subject = 1;
+  string sender_name = 2;
+  string sender_email = 3;
+}
+
+message CalendarContentData {
+  string start_date = 1;
+  string end_date = 2;
+  string location = 3;
+  string event_name = 4;
+  string event_description = 5;
+}
+
+message MemoryChunk {
+  string text = 1;
+  EmbeddingData embedding = 2;
+}
+
+message IntentKeywordExtractionTaskEventCache {
+  com.android.personalcontext.model.proto.IntentKeywordExtractionResponse
+      response = 1;
+  string query = 2;
+}
+
+message ActionParamExtractionTaskEventCache {
+  repeated com.android.personalcontext.model.proto.ActionParamExtractionResponse
+      responses = 1;
+}
+
+message ChatIntentClassificationResponseCache {
+  bool is_not_safe = 1;
+  bool should_trigger_magic_action = 2;
+  bool should_trigger_magic_recall = 3;
+}
+
+message SessionData {
+  reserved 12, 14, 15, 16;
+
+  oneof data {
+    string text_data = 1;
+    DelegatedUiTemplateDataReadyEventCache
+        delegated_ui_template_data_ready_event_cache = 2;
+//    DelegatedUiAdditionalDataReadyEventCache
+//        delegated_ui_additional_data_ready_event_cache = 3;
+    IntentQueryGenerationTaskEventCache
+        intent_query_generation_task_event_cache = 4;
+    ChatMagicRecallTaskResponseCache chat_magic_recall_task_response_cache = 5;
+    MemoryRetrievalTaskEventCache memory_retrieval_task_event_cache = 6;
+    MemoryRetrievalResultTaskEventCache
+        memory_retrieval_result_task_event_cache = 7;
+    IntentKeywordExtractionTaskEventCache
+        intent_keyword_extraction_task_event_cache = 8;
+    ActionParamExtractionTaskEventCache
+        action_param_extraction_task_event_cache = 9;
+    ChatIntentClassificationResponseCache
+        chat_intent_classification_response_cache = 10;
+    RecallPostProcessingTaskEventCache recall_post_processing_task_event_cache =
+        11;
+    BeaconRetrievalTaskEventCache beacon_retrieval_task_event_cache = 13;
+    SearchSuggestTaskResponseCache search_suggest_task_response_cache = 17;
+  }
+}
