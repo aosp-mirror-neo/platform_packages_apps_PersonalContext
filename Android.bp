@@ -165,7 +165,7 @@ android_app {
     ],
 }
 
-// Debug Target: Includes Debug UI and Launcher icon.
+// Debug Target: Includes Debug UI and Launcher icon. PCC Enabled.
 android_app {
     name: "PersonalContextDebug",
     defaults: ["PersonalContext_defaults"],
@@ -202,9 +202,9 @@ android_app {
     ],
 }
 
-// PCC Debug Target: Same as Debug, but explicitly enables the PCC sandbox.
+// PCC disabled target.
 android_app {
-    name: "PersonalContextDebugPcc",
+    name: "PersonalContextDebugNonPcc",
     defaults: ["PersonalContext_defaults"],
     overrides: ["PersonalContext"],
     manifest: "src-debug/AndroidManifest.xml",

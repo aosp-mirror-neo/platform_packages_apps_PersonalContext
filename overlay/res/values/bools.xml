@@ -16,5 +16,5 @@
 
 <resources>
     <!-- Overrides the base app to enable PCC environment at build time. -->
-    <bool name="enable_personal_context_pcc">true</bool>
+    <bool name="enable_personal_context_pcc">false</bool>
 </resources>

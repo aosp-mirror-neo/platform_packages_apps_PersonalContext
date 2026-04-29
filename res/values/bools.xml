@@ -16,5 +16,5 @@
 
 <resources>
     <!-- Default state for PCC which can be overridden at build time. -->
-    <bool name="enable_personal_context_pcc">false</bool>
+    <bool name="enable_personal_context_pcc">true</bool>
 </resources>
