@@ -1,3 +1,0 @@
-# Don't warn about missing references from the support library
-# to the appfunctions extension lib, as the reference is optional.
--dontwarn com.android.extensions.appfunctions.**
